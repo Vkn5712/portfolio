@@ -188,6 +188,7 @@
   const commands = [
     { label: 'Selected work', group: 'Go to', run: go('#work') },
     { label: 'Experience', group: 'Go to', run: go('#experience') },
+    { label: 'Education', group: 'Go to', run: go('#education') },
     { label: 'Skills', group: 'Go to', run: go('#skills') },
     { label: 'Contact', group: 'Go to', run: go('#contact') },
     { label: 'Résumé: Software Engineer', group: 'Download', run: dl('resume/Vishnu_K_Nair_Resume_SDE.pdf') },
