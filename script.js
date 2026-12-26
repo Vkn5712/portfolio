@@ -213,6 +213,8 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
     let n = 0;
     tiles.forEach(t => { t.hidden = f !== 'all' && !t.dataset.cat.split(' ').includes(f); if (!t.hidden) n++; });
     box.classList.toggle('few', f !== 'all');
+    const last = tiles.filter(t => !t.hidden)[n - 1];   // an odd one out fills its row
+    tiles.forEach(t => t.classList.toggle('alone', f !== 'all' && n % 2 === 1 && t === last));
   };
   btns.forEach(b => b.addEventListener('click', () => {
     press(btns, b);
@@ -254,7 +256,7 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
       const id = Object.keys(NAMES).find(i => q && (i === q || NAMES[i].toLowerCase().includes(q)));
       if (id) { print(`opening ${NAMES[id]}`, 'dim'); openCase(id); } else print(q ? `No project called “${q}”. Try: projects` : 'Open what? Try: open ledger', 'warn');
     },
-    skills() { print('Java, C++, Python, TypeScript, SQL'); print('Spring Boot, FastAPI, React, PostgreSQL, AWS, Docker, Kubernetes', 'dim'); print('Selenium, Playwright, Appium, REST Assured, pytest, JMeter', 'dim'); link(print(''), 'see where I used each one', () => goTo('skills')); },
+    skills() { print('Java, C++, Python, TypeScript, SQL'); print('Spring Boot, Jakarta EE, JMS, FastAPI, React, PostgreSQL, AWS, Docker, Kubernetes', 'dim'); print('Selenium, Playwright, Appium, REST Assured, pytest, JMeter', 'dim'); link(print(''), 'see where I used each one', () => goTo('skills')); },
     resume(q) {
       const f = FILES[q]; if (!f) { goTo('resume'); print('Three versions: resume sde, resume sdet, resume automation', 'dim'); return; }
       const a = document.createElement('a'); a.href = `resume/Vishnu_K_Nair_Resume_${f}.pdf`; a.download = ''; a.click(); print('Downloading.', 'ok');
@@ -381,6 +383,37 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
   pick.innerHTML = T.map(t => `<button type="button">${t[0]}</button>`).join('');
   const b = [...pick.children], set = i => { press(b, b[i]); out.innerHTML = `<b>Product bug, ${T[i][1]} confidence</b>${T[i][2]}`; };
   b.forEach((x, i) => x.addEventListener('click', () => set(i))); set(0);
+}
+
+{
+  // Integration hub: kill one service while changes are moving.
+  const ex = $('[data-ex=hub]'), cells = $('[data-cells]', ex), out = $('[data-out]', ex), btns = $$('[data-kill]', ex);
+  const K = {
+    broker: ['The broker is down. Changes wait in the PLM and hub outboxes, already saved.', 'The broker is back. The outboxes send again, and copies are recognised by their id.'],
+    hub: ['The hub is down. Changes wait in the broker’s queue.', 'The hub is back and reads the queue. Copies are recognised by their id.'],
+    erp: ['The ERP died in the middle of a commit. The change is promised but not finished.', 'The ERP is back. Recovery finishes the open transaction, once.']
+  };
+  const N = 24, STOP = 9;
+  let run = 0;
+  cells.innerHTML = '<span></span>'.repeat(N);
+  const c = [...cells.children];
+  out.textContent = 'Every square is an engineering change on its way to the ERP.';
+  btns.forEach(b => b.addEventListener('click', async () => {
+    const id = ++run, kind = b.dataset.kill, node = $(`[data-n=${kind}]`, ex);
+    const step = async i => { if (c[i + 3]) c[i + 3].className = 'move'; await wait(calm.matches ? 0 : 90); if (id === run) c[i].className = 'yes'; };
+    $$('[data-n]', ex).forEach(n => n.classList.remove('down'));
+    c.forEach((x, i) => { x.className = i < 3 ? 'move' : ''; });
+    out.textContent = '24 changes released.';
+    for (let i = 0; i < STOP; i++) { await step(i); if (id !== run) return; }
+    node.classList.add('down'); out.textContent = K[kind][0];
+    await wait(2400); if (id !== run) return;
+    node.classList.remove('down'); out.textContent = K[kind][1];
+    if (kind !== 'erp') c.slice(STOP - 2, STOP).forEach(x => x.classList.add('copy'));
+    await wait(1600); if (id !== run) return;
+    for (let i = STOP; i < N; i++) { await step(i); if (id !== run) return; }
+    c.forEach(x => x.classList.remove('copy'));
+    out.textContent = '24 of 24 applied, each exactly once.';
+  }));
 }
 
 /* ---------- Bug hunt: bisect sixteen commits ---------- */

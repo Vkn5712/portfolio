@@ -122,19 +122,19 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <p class="line">A payments API that CI breaks on purpose, to prove the alerts and the runbook work.</p>
         <p class="fig"><b>0 of 2,439</b> requests failed in a rolling restart</p>
       </article>
+      <article class="tile w5" id="hub" data-cat="backend">
+        <div class="vis" aria-hidden="true"><div class="v-hub"><span>PLM</span><span>Hub</span><span>ERP</span><i></i><i></i><i></i><i></i></div></div>
+        <p class="kind">Backend and integration</p>
+        <h3><a href="https://github.com/Vkn5712/plm-erp-integration-hub" data-case="hub">PLM to ERP Integration Hub</a></h3>
+        <p class="line">Moves engineering changes between two systems over JMS, and gets every one there through crashes.</p>
+        <p class="fig"><b>120 of 120</b> changes applied exactly once, with three services killed</p>
+      </article>
       <article class="tile w5" id="rag" data-cat="ai">
         <div class="vis" aria-hidden="true"><div class="v-rag"><p>2BHK near a metro under ₹30k</p><div><i>2 BHK</i><i>near metro</i><i>max ₹30,000</i></div><b style="--w:31%">31%</b><b style="--w:83%" class="hi">83%</b></div></div>
         <p class="kind">AI</p>
         <h3><a href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" data-case="rag">Bengaluru Rental RAG Agent</a></h3>
         <p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p>
         <p class="fig"><b>31% to 83%</b> precision on unseen questions</p>
-      </article>
-      <article class="tile w5" id="ecom" data-cat="testing">
-        <div class="vis" aria-hidden="true"><div class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i></i><i></i><i></i><i></i></div></div>
-        <p class="kind">Test automation</p>
-        <h3><a href="https://github.com/Vkn5712/ecommerce-test-automation-framework" data-case="ecom">E-commerce Test Framework</a></h3>
-        <p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p>
-        <p class="fig"><b>78</b> tests, and 2 API defects found</p>
       </article>
       <article class="tile w7" id="card" data-cat="backend">
         <div class="vis" aria-hidden="true"><div class="v-card"><i style="--i:0" class="y">Approved</i><i style="--i:1" class="y">Approved</i><i style="--i:2" class="y">Approved</i><i style="--i:3" class="n">Declined</i><i style="--i:4" class="n">Declined</i><i style="--i:5" class="n">Declined</i><i style="--i:6" class="n">Declined</i><i style="--i:7" class="n">Declined</i><i style="--i:8" class="n">Declined</i><i style="--i:9" class="n">Declined</i></div></div>
@@ -143,21 +143,28 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <p class="line">A credit card backend: authorisation, fraud rules, reversals and a rewards ledger.</p>
         <p class="fig"><b>39</b> unit and integration tests</p>
       </article>
-      <article class="tile w4" id="playwright" data-cat="testing ai">
+      <article class="tile w7" id="ecom" data-cat="testing">
+        <div class="vis" aria-hidden="true"><div class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i></i><i></i><i></i><i></i></div></div>
+        <p class="kind">Test automation</p>
+        <h3><a href="https://github.com/Vkn5712/ecommerce-test-automation-framework" data-case="ecom">E-commerce Test Framework</a></h3>
+        <p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p>
+        <p class="fig"><b>78</b> tests, and 2 API defects found</p>
+      </article>
+      <article class="tile w5" id="playwright" data-cat="testing ai">
         <div class="vis" aria-hidden="true"><div class="v-pw"><p>Checkout confirms the order</p><p>Last name is kept</p><p>Each product has its image</p><p>Sort by price works</p></div></div>
         <p class="kind">Testing and AI</p>
         <h3><a href="https://github.com/Vkn5712/playwright-ai-test-triage" data-case="playwright">Playwright with AI Triage</a></h3>
         <p class="line">End-to-end tests plus a reporter that works out why each one failed.</p>
         <p class="fig"><b>4</b> verdicts, each with evidence</p>
       </article>
-      <article class="tile w4" id="cpp" data-cat="backend">
+      <article class="tile w5" id="cpp" data-cat="backend">
         <div class="vis" aria-hidden="true"><div class="v-ring"><div><span>Lock-free ring</span><b>12.9 ns</b><i class="fast"></i></div><div><span>Mutex queue</span><b>575 ns</b><i class="slow"></i></div></div></div>
         <p class="kind">Systems</p>
         <h3><a href="https://github.com/Vkn5712/cpp-embedded-primitives" data-case="cpp">Embedded C/C++ Primitives</a></h3>
         <p class="line">A memory pool, lock-free ring buffer, object pool and thread pool, written from scratch.</p>
         <p class="fig"><b>44.6x</b> faster than a mutex queue on ARM64</p>
       </article>
-      <article class="tile w4" id="instrument" data-cat="testing">
+      <article class="tile w7" id="instrument" data-cat="testing">
         <div class="vis" aria-hidden="true"><svg class="v-spec" viewBox="0 0 300 120" preserveAspectRatio="none"><path class="lim" d="M0 34H118V8H182V34H300"/><path class="tr" data-spec d=""/></svg></div>
         <p class="kind">Test automation</p>
         <h3><a href="https://github.com/Vkn5712/instrument-test-framework" data-case="instrument">Instrument Test Framework</a></h3>
@@ -253,18 +260,20 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     <svg class="wires" data-wires aria-hidden="true"></svg>
     <div class="groups" data-skills>
       <div><h3>Languages</h3><p>
-        <button type="button" data-p="card ledger ecom ios testmu">Java</button>
+        <button type="button" data-p="card ledger hub ecom ios testmu">Java</button>
         <button type="button" data-p="rag instrument testmu echelon">Python</button>
         <button type="button" data-p="cpp">C and C++</button>
         <button type="button" data-p="run playwright shopify">TypeScript</button>
-        <button type="button" data-p="card ledger ecom rag echelon">SQL</button>
+        <button type="button" data-p="card ledger hub ecom rag echelon">SQL</button>
         <button type="button" data-p="ios">Swift</button>
         <button type="button" data-p="ledger">Bash</button>
       </p></div>
       <div><h3>Backend and web</h3><p>
-        <button type="button" data-p="card">Spring Boot</button>
+        <button type="button" data-p="card hub">Spring Boot</button>
+        <button type="button" data-p="hub">Jakarta EE</button>
+        <button type="button" data-p="hub">JMS and message brokers</button>
         <button type="button" data-p="rag echelon">FastAPI</button>
-        <button type="button" data-p="card ledger rag ecom echelon">PostgreSQL</button>
+        <button type="button" data-p="card ledger hub rag ecom echelon">PostgreSQL</button>
         <button type="button" data-p="run echelon">React</button>
         <button type="button" data-p="run">Node.js</button>
         <button type="button" data-p="run">AWS Lambda and CDK</button>
@@ -276,7 +285,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <button type="button" data-p="ecom">REST Assured</button>
         <button type="button" data-p="ecom">Cucumber</button>
         <button type="button" data-p="ecom ios shopify">TestNG</button>
-        <button type="button" data-p="card">JUnit 5</button>
+        <button type="button" data-p="card hub">JUnit 5</button>
         <button type="button" data-p="instrument rag">pytest</button>
         <button type="button" data-p="instrument">Robot Framework</button>
         <button type="button" data-p="ios">XCUITest</button>
@@ -285,10 +294,10 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <button type="button" data-p="cpp">GoogleTest</button>
       </p></div>
       <div><h3>Running it</h3><p>
-        <button type="button" data-p="card ledger ecom rag">Docker</button>
+        <button type="button" data-p="card ledger hub ecom rag">Docker</button>
         <button type="button" data-p="ledger">Kubernetes</button>
-        <button type="button" data-p="card cpp run rag ledger ecom instrument playwright shopify ios">GitHub Actions</button>
-        <button type="button" data-p="ledger">Prometheus and Grafana</button>
+        <button type="button" data-p="card cpp run rag ledger hub ecom instrument playwright shopify ios">GitHub Actions</button>
+        <button type="button" data-p="ledger hub">Prometheus and Grafana</button>
         <button type="button" data-p="ecom">Selenium Grid</button>
       </p></div>
       <div><h3>AI</h3><p>
@@ -301,9 +310,10 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     <div class="targets">
       <ul>
           <li><a href="#ledger" data-case="ledger" data-node="ledger">Ledger Reliability Lab</a></li>
+          <li><a href="#hub" data-case="hub" data-node="hub">PLM to ERP Integration Hub</a></li>
           <li><a href="#rag" data-case="rag" data-node="rag">Bengaluru Rental RAG Agent</a></li>
-          <li><a href="#ecom" data-case="ecom" data-node="ecom">E-commerce Test Framework</a></li>
           <li><a href="#card" data-case="card" data-node="card">Card Rewards API</a></li>
+          <li><a href="#ecom" data-case="ecom" data-node="ecom">E-commerce Test Framework</a></li>
           <li><a href="#playwright" data-case="playwright" data-node="playwright">Playwright with AI Triage</a></li>
           <li><a href="#cpp" data-case="cpp" data-node="cpp">Embedded C/C++ Primitives</a></li>
           <li><a href="#instrument" data-case="instrument" data-node="instrument">Instrument Test Framework</a></li>
@@ -391,6 +401,40 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <p class="cap">A simulation, 20 times faster than real life. The table shows the real CI run. Recovery is counted from the moment the fix is applied. Each drill links to its postmortem.</p>
         </div>
       </div>
+    <footer><button type="button" class="btn ghost small" data-next="hub">Next: PLM to ERP Integration Hub</button></footer>
+  </div>
+</dialog>
+<dialog class="case" id="case-hub" aria-labelledby="t-hub">
+  <div class="case-in">
+    <header>
+      <div><p class="kind">Backend and integration</p><h2 id="t-hub">PLM to ERP Integration Hub</h2><p class="line">Moves engineering changes between two systems over JMS, and gets every one there through crashes.</p></div>
+      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </header>
+      <div class="body">
+        <div class="text">
+          <p>A released change arrives whole, takes effect once, and is never replaced by an older one. If it can’t arrive, someone is told why and can fix and replay it.</p>
+          <ul>
+            <li>Two Spring Boot services send through transactional outboxes. The ERP side is Jakarta EE on WildFly and commits its database and the broker together.</li>
+            <li>CI runs 35 unit and integration tests, then 20 end-to-end scenarios that include killing services mid-commit.</li>
+            <li>A <a href="https://github.com/Vkn5712/plm-erp-integration-hub/blob/HEAD/docs/RCA-latency.md" target="_blank" rel="noopener">root-cause write-up</a> follows a four-second delay down to disk syncs, including the first fix that didn’t help.</li>
+            <li>NiFi loads supplier files and Node-RED sends the alerts. The PLM and ERP are small stand-ins, so it has not been connected to a product like SAP.</li>
+          </ul>
+          <p class="tech">Java 21, Spring Boot, Jakarta EE, Apache Artemis (JMS), PostgreSQL, NiFi, Node-RED, Prometheus, Docker</p>
+          <a class="more" href="https://github.com/Vkn5712/plm-erp-integration-hub" target="_blank" rel="noopener">Integration Hub on GitHub</a>
+        </div>
+        <div class="ex" data-ex="hub">
+          <h3>Kill a service while 24 changes are moving</h3>
+          <div class="route" data-route aria-hidden="true"><span data-n="plm">PLM</span><i></i><span data-n="broker">Broker</span><i></i><span data-n="hub">Hub</span><i></i><span data-n="erp">ERP</span></div>
+          <div class="cells twelve" data-cells aria-hidden="true"></div>
+          <p class="ex-out" role="status" data-out></p>
+          <div class="row">
+            <button type="button" class="btn ghost small" data-kill="broker">Kill the broker</button>
+            <button type="button" class="btn ghost small" data-kill="hub">Kill the hub</button>
+            <button type="button" class="btn ghost small" data-kill="erp">Kill the ERP</button>
+          </div>
+          <p class="cap">A simulation. The real test kills all three, once each, while 120 changes are moving: 120 of 120 applied, with no differences between the two systems.</p>
+        </div>
+      </div>
     <footer><button type="button" class="btn ghost small" data-next="rag">Next: Bengaluru Rental RAG Agent</button></footer>
   </div>
 </dialog>
@@ -420,37 +464,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <div class="bars" data-bars></div>
           <p class="ex-out" role="status" data-out></p>
           <p class="cap">Precision@5 from the evaluation script in the repo.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="ecom">Next: E-commerce Test Framework</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-ecom" aria-labelledby="t-ecom">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Test automation</p><h2 id="t-ecom">E-commerce Test Framework</h2><p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>It starts from a test plan with ranked risks and traceability. The same tests run on a laptop, in GitHub Actions, on a Selenium Grid or on the TestMu AI cloud, chosen with one flag.</p>
-          <ul>
-            <li>Page objects, a driver per thread, JSON test data and explicit waits only.</li>
-            <li>Tests that pass only on a retry are tagged flaky, so they can’t hide.</li>
-            <li>Found a public API answering 500 to a bad token, and 201 to a cart with a product that doesn’t exist.</li>
-          </ul>
-          <p class="tech">Java, Selenium, REST Assured, TestNG, Cucumber, SQL, Selenium Grid</p>
-          <a class="more" href="https://github.com/Vkn5712/ecommerce-test-automation-framework" target="_blank" rel="noopener">Test Framework on GitHub</a>
-        </div>
-        <div class="ex" data-ex="mutant">
-          <h3>Do the tests catch a real bug?</h3>
-          <div class="seg" role="group" aria-label="Code under test">
-            <button type="button" data-mut="off" aria-pressed="true">Original code</button>
-            <button type="button" data-mut="on" aria-pressed="false">Remove the row lock</button>
-          </div>
-          <div class="suites" data-suites></div>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">Each square is a test. The result of removing FOR UPDATE is recorded in the repo’s README.</p>
         </div>
       </div>
     <footer><button type="button" class="btn ghost small" data-next="card">Next: Card Rewards API</button></footer>
@@ -483,6 +496,37 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <p class="ex-out" role="status" data-out></p>
           <button type="button" class="btn ghost small" data-run>Send the purchases again</button>
           <p class="cap">Simulated here. With the lock on, a test in the repo fires the same ten and checks that exactly three pass.</p>
+        </div>
+      </div>
+    <footer><button type="button" class="btn ghost small" data-next="ecom">Next: E-commerce Test Framework</button></footer>
+  </div>
+</dialog>
+<dialog class="case" id="case-ecom" aria-labelledby="t-ecom">
+  <div class="case-in">
+    <header>
+      <div><p class="kind">Test automation</p><h2 id="t-ecom">E-commerce Test Framework</h2><p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p></div>
+      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </header>
+      <div class="body">
+        <div class="text">
+          <p>It starts from a test plan with ranked risks and traceability. The same tests run on a laptop, in GitHub Actions, on a Selenium Grid or on the TestMu AI cloud, chosen with one flag.</p>
+          <ul>
+            <li>Page objects, a driver per thread, JSON test data and explicit waits only.</li>
+            <li>Tests that pass only on a retry are tagged flaky, so they can’t hide.</li>
+            <li>Found a public API answering 500 to a bad token, and 201 to a cart with a product that doesn’t exist.</li>
+          </ul>
+          <p class="tech">Java, Selenium, REST Assured, TestNG, Cucumber, SQL, Selenium Grid</p>
+          <a class="more" href="https://github.com/Vkn5712/ecommerce-test-automation-framework" target="_blank" rel="noopener">Test Framework on GitHub</a>
+        </div>
+        <div class="ex" data-ex="mutant">
+          <h3>Do the tests catch a real bug?</h3>
+          <div class="seg" role="group" aria-label="Code under test">
+            <button type="button" data-mut="off" aria-pressed="true">Original code</button>
+            <button type="button" data-mut="on" aria-pressed="false">Remove the row lock</button>
+          </div>
+          <div class="suites" data-suites></div>
+          <p class="ex-out" role="status" data-out></p>
+          <p class="cap">Each square is a test. The result of removing FOR UPDATE is recorded in the repo’s README.</p>
         </div>
       </div>
     <footer><button type="button" class="btn ghost small" data-next="playwright">Next: Playwright with AI Triage</button></footer>
