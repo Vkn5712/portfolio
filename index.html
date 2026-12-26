@@ -140,8 +140,8 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <div class="vis" aria-hidden="true"><div class="v-card"><i style="--i:0" class="y">Approved</i><i style="--i:1" class="y">Approved</i><i style="--i:2" class="y">Approved</i><i style="--i:3" class="n">Declined</i><i style="--i:4" class="n">Declined</i><i style="--i:5" class="n">Declined</i><i style="--i:6" class="n">Declined</i><i style="--i:7" class="n">Declined</i><i style="--i:8" class="n">Declined</i><i style="--i:9" class="n">Declined</i></div></div>
         <p class="kind">Backend</p>
         <h3><a href="https://github.com/Vkn5712/card-rewards-api" data-case="card">Card Rewards API</a></h3>
-        <p class="line">A credit card backend: authorisation, fraud rules, reversals and a rewards ledger.</p>
-        <p class="fig"><b>39</b> unit and integration tests</p>
+        <p class="line">A credit card system in three services: the API, an OAuth2 login server and a customer website.</p>
+        <p class="fig"><b>91</b> tests, run on both PostgreSQL and SQL Server</p>
       </article>
       <article class="tile w7" id="ecom" data-cat="testing">
         <div class="vis" aria-hidden="true"><div class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i></i><i></i><i></i><i></i></div></div>
@@ -270,17 +270,20 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
       </p></div>
       <div><h3>Backend and web</h3><p>
         <button type="button" data-p="card hub">Spring Boot</button>
+        <button type="button" data-p="card">Spring Security and OAuth2</button>
         <button type="button" data-p="hub">Jakarta EE</button>
         <button type="button" data-p="hub">JMS and message brokers</button>
         <button type="button" data-p="rag echelon">FastAPI</button>
         <button type="button" data-p="card ledger hub rag ecom echelon">PostgreSQL</button>
+        <button type="button" data-p="card">SQL Server</button>
+        <button type="button" data-p="card">Redis</button>
         <button type="button" data-p="run echelon">React</button>
         <button type="button" data-p="run">Node.js</button>
         <button type="button" data-p="run">AWS Lambda and CDK</button>
       </p></div>
       <div><h3>Testing</h3><p>
         <button type="button" data-p="ecom testmu">Selenium</button>
-        <button type="button" data-p="playwright shopify testmu">Playwright</button>
+        <button type="button" data-p="playwright shopify card testmu">Playwright</button>
         <button type="button" data-p="ios shopify testmu">Appium</button>
         <button type="button" data-p="ecom">REST Assured</button>
         <button type="button" data-p="ecom">Cucumber</button>
@@ -472,19 +475,34 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 <dialog class="case" id="case-card" aria-labelledby="t-card">
   <div class="case-in">
     <header>
-      <div><p class="kind">Backend</p><h2 id="t-card">Card Rewards API</h2><p class="line">A credit card backend: authorisation, fraud rules, reversals and a rewards ledger.</p></div>
+      <div><p class="kind">Backend</p><h2 id="t-card">Card Rewards API</h2><p class="line">A credit card system in three services: the API, an OAuth2 login server and a customer website.</p></div>
       <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </header>
       <div class="body">
         <div class="text">
           <p>Each purchase is one database transaction behind a row lock and an idempotency key, so a retried request never charges twice and parallel purchases never pass the credit limit.</p>
           <ul>
-            <li>PostgreSQL schema with foreign keys, composite indexes and Flyway migrations.</li>
-            <li>Points sit in an append-only ledger, so every balance can be explained line by line.</li>
-            <li>Tests run on real PostgreSQL through Testcontainers, so locking behaves as it would in production.</li>
+            <li>Login uses OAuth2 with PKCE. On every request the API checks the app, the person’s role and whether it’s their card.</li>
+            <li>Redis shares rate limits between instances and caches monthly totals. Purchases still go through when it’s stopped.</li>
+            <li>A direct copy of the PostgreSQL design failed all six database checks on SQL Server, so each has its own schema and passes the same tests.</li>
+            <li>Browser tests caught a logout bug that only appeared after about four minutes.</li>
+            <li>The login server is for demonstration, all data is made up, and nothing has been deployed.</li>
           </ul>
-          <p class="tech">Java 21, Spring Boot, PostgreSQL, JUnit 5, Testcontainers, Docker</p>
+          <p class="tech">Java 21, Spring Boot, Spring Security, OAuth2, PostgreSQL, SQL Server, Redis, JSP, jQuery, Testcontainers, Playwright, Docker</p>
           <a class="more" href="https://github.com/Vkn5712/card-rewards-api" target="_blank" rel="noopener">Card Rewards API on GitHub</a>
+          <figure class="shot"><img src="img/card-portal.webp" width="1100" height="960" loading="lazy" alt="The customer website: available credit, spending by category, redeeming points, and approved and declined transactions"><figcaption class="cap">The customer website, with made-up data.</figcaption></figure>
+        </div>
+        <div class="stack">
+        <div class="ex" data-ex="access">
+          <h3>Who is asking?</h3>
+          <div class="seg" role="group" aria-label="Caller">
+            <button type="button" data-who="0" aria-pressed="true">Cardholder</button>
+            <button type="button" data-who="1" aria-pressed="false">Bank staff</button>
+            <button type="button" data-who="2" aria-pressed="false">Payment gateway</button>
+          </div>
+          <ul class="access" data-rows></ul>
+          <p class="ex-out" role="status" data-out></p>
+          <p class="cap">The real rules. A test checks every endpoint for each caller, and for nobody at all.</p>
         </div>
         <div class="ex" data-ex="lock">
           <h3>Ten ₹1,000 purchases hit a ₹3,000 limit at once</h3>
@@ -496,6 +514,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <p class="ex-out" role="status" data-out></p>
           <button type="button" class="btn ghost small" data-run>Send the purchases again</button>
           <p class="cap">Simulated here. With the lock on, a test in the repo fires the same ten and checks that exactly three pass.</p>
+        </div>
         </div>
       </div>
     <footer><button type="button" class="btn ghost small" data-next="ecom">Next: E-commerce Test Framework</button></footer>

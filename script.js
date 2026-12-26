@@ -256,7 +256,7 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
       const id = Object.keys(NAMES).find(i => q && (i === q || NAMES[i].toLowerCase().includes(q)));
       if (id) { print(`opening ${NAMES[id]}`, 'dim'); openCase(id); } else print(q ? `No project called “${q}”. Try: projects` : 'Open what? Try: open ledger', 'warn');
     },
-    skills() { print('Java, C++, Python, TypeScript, SQL'); print('Spring Boot, Jakarta EE, JMS, FastAPI, React, PostgreSQL, AWS, Docker, Kubernetes', 'dim'); print('Selenium, Playwright, Appium, REST Assured, pytest, JMeter', 'dim'); link(print(''), 'see where I used each one', () => goTo('skills')); },
+    skills() { print('Java, C++, Python, TypeScript, SQL'); print('Spring Boot, Spring Security, Jakarta EE, JMS, FastAPI, React, PostgreSQL, Redis, AWS, Docker, Kubernetes', 'dim'); print('Selenium, Playwright, Appium, REST Assured, pytest, JMeter', 'dim'); link(print(''), 'see where I used each one', () => goTo('skills')); },
     resume(q) {
       const f = FILES[q]; if (!f) { goTo('resume'); print('Three versions: resume sde, resume sdet, resume automation', 'dim'); return; }
       const a = document.createElement('a'); a.href = `resume/Vishnu_K_Nair_Resume_${f}.pdf`; a.download = ''; a.click(); print('Downloading.', 'ok');
@@ -385,6 +385,18 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
   b.forEach((x, i) => x.addEventListener('click', () => set(i))); set(0);
 }
 
+{
+  // Card API: what each caller may do, from the table in the repo's README.
+  const RULES = [['See a card, its history and points', 'Own cards', 'All cards', ''], ['Create a purchase', '', '', 'Yes'], ['Reverse a purchase', '', 'Yes', 'Yes'], ['Issue a card', '', 'Yes', ''], ['Block a card', 'Own cards', 'Yes', ''], ['Unblock a card', '', 'Yes', ''], ['Redeem points', 'Own cards', '', '']];
+  const WHY = ['Owners can block a card but not unblock it. Someone who stole the card may have the password too.', 'Staff manage cards, but can’t make purchases or spend anyone’s points.', 'The gateway signs in as an app, not a person, and can’t look at cards.'];
+  const ex = $('[data-ex=access]'), opts = $$('[data-who]', ex);
+  const set = b => {
+    const w = +b.dataset.who; press(opts, b);
+    $('[data-rows]', ex).innerHTML = RULES.map(r => `<li class="${r[w + 1] ? '' : 'no'}">${r[0]}<b>${r[w + 1] || 'Refused'}</b></li>`).join('');
+    $('[data-out]', ex).textContent = WHY[w];
+  };
+  opts.forEach(b => b.addEventListener('click', () => set(b))); set(opts[0]);
+}
 {
   // Integration hub: kill one service while changes are moving.
   const ex = $('[data-ex=hub]'), cells = $('[data-cells]', ex), out = $('[data-out]', ex), btns = $$('[data-kill]', ex);

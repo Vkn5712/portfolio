@@ -332,6 +332,13 @@ dialog::backdrop{background:rgb(4 6 8/.72);backdrop-filter:blur(8px)}
 .verdict{margin-top:.9rem;min-height:6.8rem;padding:1rem 1.1rem;border-radius:12px;background:color-mix(in srgb,var(--bad) 14%,var(--bg));line-height:1.5}
 .verdict b{display:block;color:color-mix(in srgb,var(--bad) 78%,var(--text));font-size:1.125rem}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+.stack{display:grid;gap:1.25rem}
+.access{display:grid;margin-top:1rem}
+.access li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);line-height:1.4}
+.access b{flex:none;padding:.1rem .65rem;border-radius:7px;font-size:.9063rem;font-weight:600;background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.access .no{color:var(--muted)}
+.access .no b{background:none;font-weight:500}
+.text .shot{margin:1.4rem 0 0}
 .shot img{width:100%;height:auto;border-radius:10px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:.6rem .6rem .6rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
