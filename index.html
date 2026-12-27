@@ -68,7 +68,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <p class="lede">I’m Vishnu, a solution engineer at <strong>TestMu AI</strong> (formerly LambdaTest), where I debug customer test automation across 10,000+ real device, browser and OS combinations. On my own time I build backend services, test frameworks and AI tools, crash their databases on purpose and write the postmortems.</p>
         <div class="row">
           <a class="btn" href="#work">See my work</a>
-          <a class="btn ghost" href="#resume">Download résumé</a>
+          <a class="btn ghost" href="Vishnu_K_Nair_Resume.pdf" download>Download résumé</a>
           <a class="icon" href="https://github.com/Vkn5712" target="_blank" rel="noopener" aria-label="GitHub"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1.1-2.8-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 0 1 5.2 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.7.7 1.1 1.7 1.1 2.8 0 3.9-2.4 4.8-4.7 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></svg></a>
           <a class="icon" href="https://www.linkedin.com/in/vishnuknair2003/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3A1.5 1.5 0 0 0 3 4.500v15A1.500 1.500 0 0 0 4.500 21h15a1.500 1.500 0 0 0 1.500-1.500v-15A1.500 1.500 0 0 0 19.500 3zM7 6.200a1.400 1.400 0 1 1 0 2.800 1.400 1.400 0 0 1 0-2.800zM5.800 10.200h2.400V18H5.800zm4 0h2.300v1.100c.4-.7 1.200-1.300 2.500-1.300 2.500 0 3 1.600 3 3.700V18h-2.400v-3.800c0-.9 0-2-1.300-2s-1.600 1-1.600 2V18H9.800z"/></svg></a>
           <a class="icon" href="https://leetcode.com/u/CODE_VR" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L6.500 10.700a3.600 3.600 0 0 0 0 5.100l3.200 3.200a3.600 3.600 0 0 0 5.100 0l2-2M10.500 13.200H20M16.800 8.800l-2-1.900"/></svg></a>
@@ -341,23 +341,16 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
   </div>
 </section>
 
-<section class="wrap block" id="resume" aria-labelledby="resume-title">
-  <h2 id="resume-title">Pick the résumé for your role.</h2>
-  <p class="sub">One page each. Same person, different emphasis.</p>
-  <div class="papers">
-    <a class="paper" href="resume/Vishnu_K_Nair_Resume_SDE.pdf" download>
-      <img src="img/resume-sde.webp" width="680" height="880" loading="lazy" alt="">
-      <span><b>Software engineer</b>Services, systems code, full stack and AI<em>Download PDF</em></span>
-    </a>
-    <a class="paper" href="resume/Vishnu_K_Nair_Resume_SDET.pdf" download>
-      <img src="img/resume-sdet.webp" width="680" height="880" loading="lazy" alt="">
-      <span><b>SDET</b>Test strategy, frameworks and quality gates<em>Download PDF</em></span>
-    </a>
-    <a class="paper" href="resume/Vishnu_K_Nair_Resume_Automation_Engineer.pdf" download>
-      <img src="img/resume-automation_engineer.webp" width="680" height="880" loading="lazy" alt="">
-      <span><b>Automation engineer</b>Web, API, mobile and performance in CI<em>Download PDF</em></span>
-    </a>
+<section class="wrap block cv" id="resume" aria-labelledby="resume-title">
+  <div>
+    <h2 id="resume-title">All of it on one page.</h2>
+    <p class="sub">Backend services, distributed systems, C++, AI and test automation, with a link to the code for every project.</p>
+    <div class="row">
+      <a class="btn" href="Vishnu_K_Nair_Resume.pdf" download>Download résumé</a>
+      <a class="btn ghost" href="Vishnu_K_Nair_Resume.pdf" target="_blank" rel="noopener">Read it in the browser</a>
+    </div>
   </div>
+  <a class="paper" href="Vishnu_K_Nair_Resume.pdf" target="_blank" rel="noopener" aria-label="Read the résumé in the browser"><img src="img/resume.webp" width="1020" height="1320" loading="lazy" alt=""></a>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -786,7 +779,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 </dialog>
 
 <dialog class="palette" data-palette aria-label="Command menu">
-  <input type="text" data-palette-input aria-label="Search commands" placeholder="Jump to a section, open a project, grab a résumé" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list">
+  <input type="text" data-palette-input aria-label="Search commands" placeholder="Jump to a section, open a project, get my résumé" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list">
   <ul id="palette-list" role="listbox" aria-label="Commands" data-palette-list></ul>
 </dialog>
 <div class="toast" role="status" data-toast></div>

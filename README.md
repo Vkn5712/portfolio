@@ -22,6 +22,6 @@ Live at https://vishnuknair.vercel.app. If the domain changes, update the `canon
 - `field.js`: the 3D field of points (plain WebGL). It reacts to the cursor, clicks and the state of the simulated service.
 - `script.js`: terminal commands (`C`), the drill (`KINDS`, timings from CI run 49003420766 of ledger-reliability-lab), project demos, bug hunt, skill map and the Ctrl K menu.
 - `splitbrain.js`: the simulator from the splitbrain repo, copied from its published page. Copy it again to update it. It loads only when its project is opened.
-- `resume/`: the three PDFs. Keep the file names. `Vishnu_K_Nair_Resume.pdf` at the root keeps old links working. The previews on the page are in `img/`, so replace those when a résumé changes.
+- `Vishnu_K_Nair_Resume.pdf`: the résumé the page offers. Keep the file name, and replace the preview in `img/resume.webp` when it changes. `resume/` holds older versions for each role, which the page no longer links to.
 
 Visitors who ask their device for reduced motion get a still version. Without JavaScript, project tiles link to GitHub.

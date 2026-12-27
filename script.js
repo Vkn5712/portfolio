@@ -1,5 +1,6 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
+const getCV = () => { const a = document.createElement('a'); a.href = 'Vishnu_K_Nair_Resume.pdf'; a.download = ''; a.click(); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -236,13 +237,12 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
   const history = []; let at = 0, busy = Promise.resolve();
   const print = (text, cls = '') => { const p = document.createElement('p'); p.className = cls; p.textContent = text; out.append(p); while (out.children.length > 120) out.firstChild.remove(); out.scrollTop = out.scrollHeight; return p; };
   const link = (p, text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); p.append(b); out.scrollTop = out.scrollHeight; };
-  const FILES = { sde: 'SDE', sdet: 'SDET', automation: 'Automation_Engineer', auto: 'Automation_Engineer' };
   const NORMAL = [['break db', 'break db'], ['projects', 'projects'], ['whoami', 'whoami'], ['help', 'help']];
   const setChips = list => { chips.replaceChildren(...list.map(([label, cmd, hot, off]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.cmd = cmd; b.className = hot ? 'hot' : ''; b.disabled = !!off; return b; })); };
 
   const C = {
     help() {
-      [['break db | lock | index', 'take down the service and see how it copes'], ['fix', 'apply the runbook fix'], ['projects', 'list my projects'], ['open <project>', 'open one, for example open ledger'], ['whoami', 'the short version of me'], ['skills', 'what I build with'], ['resume <sde|sdet|automation>', 'download a résumé'], ['hire', 'how to reach me'], ['theme', 'switch light and dark'], ['clear', 'clear the screen']]
+      [['break db | lock | index', 'take down the service and see how it copes'], ['fix', 'apply the runbook fix'], ['projects', 'list my projects'], ['open <project>', 'open one, for example open ledger'], ['whoami', 'the short version of me'], ['skills', 'what I build with'], ['resume', 'download my résumé'], ['hire', 'how to reach me'], ['theme', 'switch light and dark'], ['clear', 'clear the screen']]
         .forEach(([a, b]) => { print(a, 'ok'); print('  ' + b, 'dim'); });
       out.scrollTop = out.scrollHeight - out.clientHeight;
     },
@@ -257,9 +257,8 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
       if (id) { print(`opening ${NAMES[id]}`, 'dim'); openCase(id); } else print(q ? `No project called “${q}”. Try: projects` : 'Open what? Try: open ledger', 'warn');
     },
     skills() { print('Java, C++, Python, TypeScript, SQL'); print('Spring Boot, Spring Security, Jakarta EE, JMS, FastAPI, React, PostgreSQL, Redis, AWS, Docker, Kubernetes', 'dim'); print('Selenium, Playwright, Appium, REST Assured, pytest, JMeter', 'dim'); link(print(''), 'see where I used each one', () => goTo('skills')); },
-    resume(q) {
-      const f = FILES[q]; if (!f) { goTo('resume'); print('Three versions: resume sde, resume sdet, resume automation', 'dim'); return; }
-      const a = document.createElement('a'); a.href = `resume/Vishnu_K_Nair_Resume_${f}.pdf`; a.download = ''; a.click(); print('Downloading.', 'ok');
+    resume() {
+      getCV(); print('Downloading.', 'ok');
     },
     hire() { print(EMAIL, 'ok'); print('linkedin.com/in/vishnuknair2003', 'dim'); link(print(''), 'copy my email', copyEmail); },
     theme() { toggleTheme(); print(`${root.dataset.theme} theme`, 'dim'); },
@@ -509,11 +508,10 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
 {
   const pal = $('[data-palette]'), input = $('[data-palette-input]'), list = $('[data-palette-list]');
   const web = u => () => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.click(); };
-  const cv = f => () => { const a = document.createElement('a'); a.href = `resume/Vishnu_K_Nair_Resume_${f}.pdf`; a.download = ''; a.click(); };
   const drill = id => () => { goTo('top'); Drill.start(id); };
   const ALL = [
-    ...[['Work', 'work'], ['Experience', 'experience'], ['Bug hunt', 'how'], ['Skills', 'skills'], ['Résumés', 'resume'], ['Contact', 'contact']].map(([n, i]) => [n, 'Go to', () => goTo(i)]),
-    ['Résumé, software engineer', 'Download', cv('SDE')], ['Résumé, SDET', 'Download', cv('SDET')], ['Résumé, automation engineer', 'Download', cv('Automation_Engineer')],
+    ...[['Work', 'work'], ['Experience', 'experience'], ['Bug hunt', 'how'], ['Skills', 'skills'], ['Résumé', 'resume'], ['Contact', 'contact']].map(([n, i]) => [n, 'Go to', () => goTo(i)]),
+    ['Download résumé', 'Download', getCV],
     ...Object.entries(NAMES).map(([i, n]) => [n, 'Project', () => openCase(i)]),
     ['Kill the database', 'Break', drill('db')], ['Lock a table', 'Break', drill('lock')], ['Drop an index', 'Break', drill('index')],
     ['Copy email address', 'Action', copyEmail], ['Switch theme', 'Action', toggleTheme],
