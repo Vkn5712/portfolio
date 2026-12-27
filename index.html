@@ -115,7 +115,14 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     </div>
   </div>
   <div class="bento" data-bento>
-      <article class="tile w7" id="ledger" data-cat="backend">
+      <article class="tile w7" id="splitbrain" data-cat="backend">
+        <div class="vis" aria-hidden="true"><svg class="v-raft" viewBox="0 0 300 124"><path d="M150.0 12.0L209.0 46.5"/><path class="cut" d="M150.0 12.0L186.4 102.5"/><path class="cut" d="M150.0 12.0L113.6 102.5"/><path class="cut" d="M150.0 12.0L91.0 46.5"/><path class="cut" d="M209.0 46.5L186.4 102.5"/><path class="cut" d="M209.0 46.5L113.6 102.5"/><path class="cut" d="M209.0 46.5L91.0 46.5"/><path d="M186.4 102.5L113.6 102.5"/><path d="M186.4 102.5L91.0 46.5"/><path d="M113.6 102.5L91.0 46.5"/><circle class="n0" cx="150.0" cy="12.0" r="10"/><circle class="n1" cx="209.0" cy="46.5" r="10"/><circle class="n2" cx="186.4" cy="102.5" r="10"/><circle class="n3" cx="113.6" cy="102.5" r="10"/><circle class="n4" cx="91.0" cy="46.5" r="10"/></svg></div>
+        <p class="kind">Distributed systems</p>
+        <h3><a href="https://github.com/Vkn5712/splitbrain" data-case="splitbrain">Splitbrain</a></h3>
+        <p class="line">A replicated database built on Raft from scratch. Kill its servers, cut its network and see if you can make it lose data.</p>
+        <p class="fig"><b>0 failures</b> in 101,959 random disaster runs</p>
+      </article>
+      <article class="tile w5" id="ledger" data-cat="backend">
         <div class="vis" aria-hidden="true"><canvas class="stream" data-stream></canvas></div>
         <p class="kind">Backend and SRE</p>
         <h3><a href="https://github.com/Vkn5712/ledger-reliability-lab" data-case="ledger">Ledger Reliability Lab</a></h3>
@@ -129,13 +136,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <p class="line">Moves engineering changes between two systems over JMS, and gets every one there through crashes.</p>
         <p class="fig"><b>120 of 120</b> changes applied exactly once, with three services killed</p>
       </article>
-      <article class="tile w5" id="rag" data-cat="ai">
-        <div class="vis" aria-hidden="true"><div class="v-rag"><p>2BHK near a metro under ₹30k</p><div><i>2 BHK</i><i>near metro</i><i>max ₹30,000</i></div><b style="--w:31%">31%</b><b style="--w:83%" class="hi">83%</b></div></div>
-        <p class="kind">AI</p>
-        <h3><a href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" data-case="rag">Bengaluru Rental RAG Agent</a></h3>
-        <p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p>
-        <p class="fig"><b>31% to 83%</b> precision on unseen questions</p>
-      </article>
       <article class="tile w7" id="card" data-cat="backend">
         <div class="vis" aria-hidden="true"><div class="v-card"><i style="--i:0" class="y">Approved</i><i style="--i:1" class="y">Approved</i><i style="--i:2" class="y">Approved</i><i style="--i:3" class="n">Declined</i><i style="--i:4" class="n">Declined</i><i style="--i:5" class="n">Declined</i><i style="--i:6" class="n">Declined</i><i style="--i:7" class="n">Declined</i><i style="--i:8" class="n">Declined</i><i style="--i:9" class="n">Declined</i></div></div>
         <p class="kind">Backend</p>
@@ -143,28 +143,35 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <p class="line">A credit card system in three services: the API, an OAuth2 login server and a customer website.</p>
         <p class="fig"><b>91</b> tests, run on both PostgreSQL and SQL Server</p>
       </article>
-      <article class="tile w7" id="ecom" data-cat="testing">
+      <article class="tile w7" id="rag" data-cat="ai">
+        <div class="vis" aria-hidden="true"><div class="v-rag"><p>2BHK near a metro under ₹30k</p><div><i>2 BHK</i><i>near metro</i><i>max ₹30,000</i></div><b style="--w:31%">31%</b><b style="--w:83%" class="hi">83%</b></div></div>
+        <p class="kind">AI</p>
+        <h3><a href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" data-case="rag">Bengaluru Rental RAG Agent</a></h3>
+        <p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p>
+        <p class="fig"><b>31% to 83%</b> precision on unseen questions</p>
+      </article>
+      <article class="tile w5" id="ecom" data-cat="testing">
         <div class="vis" aria-hidden="true"><div class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i></i><i></i><i></i><i></i></div></div>
         <p class="kind">Test automation</p>
         <h3><a href="https://github.com/Vkn5712/ecommerce-test-automation-framework" data-case="ecom">E-commerce Test Framework</a></h3>
         <p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p>
         <p class="fig"><b>78</b> tests, and 2 API defects found</p>
       </article>
-      <article class="tile w5" id="playwright" data-cat="testing ai">
+      <article class="tile w4" id="playwright" data-cat="testing ai">
         <div class="vis" aria-hidden="true"><div class="v-pw"><p>Checkout confirms the order</p><p>Last name is kept</p><p>Each product has its image</p><p>Sort by price works</p></div></div>
         <p class="kind">Testing and AI</p>
         <h3><a href="https://github.com/Vkn5712/playwright-ai-test-triage" data-case="playwright">Playwright with AI Triage</a></h3>
         <p class="line">End-to-end tests plus a reporter that works out why each one failed.</p>
         <p class="fig"><b>4</b> verdicts, each with evidence</p>
       </article>
-      <article class="tile w5" id="cpp" data-cat="backend">
+      <article class="tile w4" id="cpp" data-cat="backend">
         <div class="vis" aria-hidden="true"><div class="v-ring"><div><span>Lock-free ring</span><b>12.9 ns</b><i class="fast"></i></div><div><span>Mutex queue</span><b>575 ns</b><i class="slow"></i></div></div></div>
         <p class="kind">Systems</p>
         <h3><a href="https://github.com/Vkn5712/cpp-embedded-primitives" data-case="cpp">Embedded C/C++ Primitives</a></h3>
         <p class="line">A memory pool, lock-free ring buffer, object pool and thread pool, written from scratch.</p>
         <p class="fig"><b>44.6x</b> faster than a mutex queue on ARM64</p>
       </article>
-      <article class="tile w7" id="instrument" data-cat="testing">
+      <article class="tile w4" id="instrument" data-cat="testing">
         <div class="vis" aria-hidden="true"><svg class="v-spec" viewBox="0 0 300 120" preserveAspectRatio="none"><path class="lim" d="M0 34H118V8H182V34H300"/><path class="tr" data-spec d=""/></svg></div>
         <p class="kind">Test automation</p>
         <h3><a href="https://github.com/Vkn5712/instrument-test-framework" data-case="instrument">Instrument Test Framework</a></h3>
@@ -263,7 +270,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <button type="button" data-p="card ledger hub ecom ios testmu">Java</button>
         <button type="button" data-p="rag instrument testmu echelon">Python</button>
         <button type="button" data-p="cpp">C and C++</button>
-        <button type="button" data-p="run playwright shopify">TypeScript</button>
+        <button type="button" data-p="splitbrain run playwright shopify">TypeScript</button>
         <button type="button" data-p="card ledger hub ecom rag echelon">SQL</button>
         <button type="button" data-p="ios">Swift</button>
         <button type="button" data-p="ledger">Bash</button>
@@ -278,7 +285,8 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <button type="button" data-p="card">SQL Server</button>
         <button type="button" data-p="card">Redis</button>
         <button type="button" data-p="run echelon">React</button>
-        <button type="button" data-p="run">Node.js</button>
+        <button type="button" data-p="splitbrain run">Node.js</button>
+        <button type="button" data-p="splitbrain">Raft and consensus</button>
         <button type="button" data-p="run">AWS Lambda and CDK</button>
       </p></div>
       <div><h3>Testing</h3><p>
@@ -295,11 +303,12 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
         <button type="button" data-p="shopify">Postman</button>
         <button type="button" data-p="shopify">JMeter</button>
         <button type="button" data-p="cpp">GoogleTest</button>
+        <button type="button" data-p="splitbrain">Fuzzing and simulation</button>
       </p></div>
       <div><h3>Running it</h3><p>
         <button type="button" data-p="card ledger hub ecom rag">Docker</button>
         <button type="button" data-p="ledger">Kubernetes</button>
-        <button type="button" data-p="card cpp run rag ledger hub ecom instrument playwright shopify ios">GitHub Actions</button>
+        <button type="button" data-p="splitbrain card cpp run rag ledger hub ecom instrument playwright shopify ios">GitHub Actions</button>
         <button type="button" data-p="ledger hub">Prometheus and Grafana</button>
         <button type="button" data-p="ecom">Selenium Grid</button>
       </p></div>
@@ -312,10 +321,11 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     </div>
     <div class="targets">
       <ul>
+          <li><a href="#splitbrain" data-case="splitbrain" data-node="splitbrain">Splitbrain</a></li>
           <li><a href="#ledger" data-case="ledger" data-node="ledger">Ledger Reliability Lab</a></li>
           <li><a href="#hub" data-case="hub" data-node="hub">PLM to ERP Integration Hub</a></li>
-          <li><a href="#rag" data-case="rag" data-node="rag">Bengaluru Rental RAG Agent</a></li>
           <li><a href="#card" data-case="card" data-node="card">Card Rewards API</a></li>
+          <li><a href="#rag" data-case="rag" data-node="rag">Bengaluru Rental RAG Agent</a></li>
           <li><a href="#ecom" data-case="ecom" data-node="ecom">E-commerce Test Framework</a></li>
           <li><a href="#playwright" data-case="playwright" data-node="playwright">Playwright with AI Triage</a></li>
           <li><a href="#cpp" data-case="cpp" data-node="cpp">Embedded C/C++ Primitives</a></li>
@@ -366,6 +376,49 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 </section>
 </main>
 
+<dialog class="case" id="case-splitbrain" aria-labelledby="t-splitbrain">
+  <div class="case-in">
+    <header>
+      <div><p class="kind">Distributed systems</p><h2 id="t-splitbrain">Splitbrain</h2><p class="line">A replicated database built on Raft from scratch. Kill its servers, cut its network and see if you can make it lose data.</p></div>
+      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </header>
+      <div class="sim" data-sim>
+        <a href="https://vkn5712.github.io/splitbrain/" target="_blank" rel="noopener"><img src="img/splitbrain.webp" width="1200" height="630" loading="lazy" alt="Splitbrain running five servers, with the network cut in two and server 5 elected leader. Opens the full page."></a>
+      </div>
+      <div class="body">
+        <div class="text">
+          <p>Five servers keep the same data, and a write that was confirmed must survive crashes and network splits. Raft is the method behind etcd, the store inside Kubernetes.</p>
+          <ul>
+            <li>The same code runs as real server processes, in a simulator that replays any run exactly, and in the demo above.</li>
+            <li>Every answer is checked against what one perfect machine would have said.</li>
+            <li>After the leader is killed, writes work again in 0.7 seconds, the median of eight tries. Three servers sharing a laptop take 2,536 writes a second.</li>
+            <li>CI runs 49 tests, then 10,000 random disasters it has never tried before.</li>
+            <li>It’s a learning project. It has only run on single machines, the set of servers is fixed, and there is no login or encryption.</li>
+          </ul>
+          <p class="tech">TypeScript, Node.js 24, Raft, fuzzing, linearizability checking, Web Workers, Playwright</p>
+          <a class="more" href="https://github.com/Vkn5712/splitbrain" target="_blank" rel="noopener">Splitbrain on GitHub</a>
+        </div>
+        <div class="ex">
+          <h3>Do the tests notice a missing rule?</h3>
+          <table class="rules">
+            <thead><tr><th scope="col">Rule switched off</th><th scope="col">What goes wrong</th><th scope="col">Runs to find it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wait for a majority</th><td>A confirmed write is lost in a network split</td><td>23</td></tr>
+              <tr><th scope="row">Save before answering</th><td>A server forgets what it confirmed</td><td>12</td></tr>
+              <tr><th scope="row">Remember your vote</th><td>Two leaders in one term</td><td>109</td></tr>
+              <tr><th scope="row">Refuse a leader who is behind</th><td>The new leader erases confirmed writes</td><td>3</td></tr>
+              <tr><th scope="row">Only count your own entries</th><td>A “safe” entry is overwritten</td><td>276</td></tr>
+              <tr><th scope="row">Only erase what conflicts</th><td>A late message erases confirmed entries</td><td>1</td></tr>
+              <tr><th scope="row">Check before you answer a read</th><td>An old leader answers from old data</td><td>342</td></tr>
+              <tr><th scope="row">Recognise a retry</th><td>One command runs twice</td><td>2</td></tr>
+            </tbody>
+          </table>
+          <p class="cap">Median of nine searches. Two of these slipped past the first version of the fuzzer, which is why each rule can be switched off. Try it above under “Switch off a safety rule”.</p>
+        </div>
+      </div>
+    <footer><button type="button" class="btn ghost small" data-next="ledger">Next: Ledger Reliability Lab</button></footer>
+  </div>
+</dialog>
 <dialog class="case" id="case-ledger" aria-labelledby="t-ledger">
   <div class="case-in">
     <header>
@@ -438,37 +491,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <p class="cap">A simulation. The real test kills all three, once each, while 120 changes are moving: 120 of 120 applied, with no differences between the two systems.</p>
         </div>
       </div>
-    <footer><button type="button" class="btn ghost small" data-next="rag">Next: Bengaluru Rental RAG Agent</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-rag" aria-labelledby="t-rag">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">AI</p><h2 id="t-rag">Bengaluru Rental RAG Agent</h2><p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>Hybrid search and a five-tool agent over 1,166 listings in 41 localities. Answers cite the listings they came from, and every cited id and rupee amount is checked against the data.</p>
-          <ul>
-            <li>Embeddings read ₹30,000 and ₹45,000 as near twins, so budgets and BHK became hard filters. That is where the gain came from.</li>
-            <li>The agent’s SQL tool takes one read-only SELECT, with a two-second limit and its own restricted login.</li>
-            <li>Agent answers are tested against a scripted model. Quality with a live model is not measured yet.</li>
-          </ul>
-          <p class="tech">Python, FastAPI, PostgreSQL with pgvector, LangGraph, Langfuse, Docker</p>
-          <a class="more" href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" target="_blank" rel="noopener">Rental RAG Agent on GitHub</a>
-        </div>
-        <div class="ex" data-ex="rag">
-          <h3>Share of the top five results that fit the question</h3>
-          <div class="seg" role="group" aria-label="Question set">
-            <button type="button" data-set="held" aria-pressed="true">20 unseen questions</button>
-            <button type="button" data-set="dev" aria-pressed="false">30 development questions</button>
-          </div>
-          <div class="bars" data-bars></div>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">Precision@5 from the evaluation script in the repo.</p>
-        </div>
-      </div>
     <footer><button type="button" class="btn ghost small" data-next="card">Next: Card Rewards API</button></footer>
   </div>
 </dialog>
@@ -515,6 +537,37 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <button type="button" class="btn ghost small" data-run>Send the purchases again</button>
           <p class="cap">Simulated here. With the lock on, a test in the repo fires the same ten and checks that exactly three pass.</p>
         </div>
+        </div>
+      </div>
+    <footer><button type="button" class="btn ghost small" data-next="rag">Next: Bengaluru Rental RAG Agent</button></footer>
+  </div>
+</dialog>
+<dialog class="case" id="case-rag" aria-labelledby="t-rag">
+  <div class="case-in">
+    <header>
+      <div><p class="kind">AI</p><h2 id="t-rag">Bengaluru Rental RAG Agent</h2><p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p></div>
+      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </header>
+      <div class="body">
+        <div class="text">
+          <p>Hybrid search and a five-tool agent over 1,166 listings in 41 localities. Answers cite the listings they came from, and every cited id and rupee amount is checked against the data.</p>
+          <ul>
+            <li>Embeddings read ₹30,000 and ₹45,000 as near twins, so budgets and BHK became hard filters. That is where the gain came from.</li>
+            <li>The agent’s SQL tool takes one read-only SELECT, with a two-second limit and its own restricted login.</li>
+            <li>Agent answers are tested against a scripted model. Quality with a live model is not measured yet.</li>
+          </ul>
+          <p class="tech">Python, FastAPI, PostgreSQL with pgvector, LangGraph, Langfuse, Docker</p>
+          <a class="more" href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" target="_blank" rel="noopener">Rental RAG Agent on GitHub</a>
+        </div>
+        <div class="ex" data-ex="rag">
+          <h3>Share of the top five results that fit the question</h3>
+          <div class="seg" role="group" aria-label="Question set">
+            <button type="button" data-set="held" aria-pressed="true">20 unseen questions</button>
+            <button type="button" data-set="dev" aria-pressed="false">30 development questions</button>
+          </div>
+          <div class="bars" data-bars></div>
+          <p class="ex-out" role="status" data-out></p>
+          <p class="cap">Precision@5 from the evaluation script in the repo.</p>
         </div>
       </div>
     <footer><button type="button" class="btn ghost small" data-next="ecom">Next: E-commerce Test Framework</button></footer>
@@ -728,7 +781,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
           <figcaption class="cap">Running locally, turning down an impossible pace.</figcaption>
         </figure>
       </div>
-    <footer><button type="button" class="btn ghost small" data-next="ledger">Next: Ledger Reliability Lab</button></footer>
+    <footer><button type="button" class="btn ghost small" data-next="splitbrain">Next: Splitbrain</button></footer>
   </div>
 </dialog>
 

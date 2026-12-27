@@ -386,6 +386,21 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
 }
 
 {
+  // Splitbrain: the simulator from its own repo, loaded and started only while its case is open.
+  const d = $('#case-splitbrain'), box = $('[data-sim]'), still = box.innerHTML;
+  let el = null;
+  const theme = () => el?.setAttribute('theme', root.dataset.theme === 'light' ? 'light' : 'dark');
+  const sync = async () => {
+    if (!d.open) { if (el) { el = null; box.innerHTML = still; } return; }
+    if (el) return;
+    try { await import('./splitbrain.js'); } catch { return; }   // the picture and link stay
+    if (!d.open || el) return;
+    el = document.createElement('split-brain'); theme(); box.replaceChildren(el);
+  };
+  new MutationObserver(sync).observe(d, { attributeFilter: ['open'] }); sync();
+  new MutationObserver(theme).observe(root, { attributeFilter: ['data-theme'] });
+}
+{
   // Card API: what each caller may do, from the table in the repo's README.
   const RULES = [['See a card, its history and points', 'Own cards', 'All cards', ''], ['Create a purchase', '', '', 'Yes'], ['Reverse a purchase', '', 'Yes', 'Yes'], ['Issue a card', '', 'Yes', ''], ['Block a card', 'Own cards', 'Yes', ''], ['Unblock a card', '', 'Yes', ''], ['Redeem points', 'Own cards', '', '']];
   const WHY = ['Owners can block a card but not unblock it. Someone who stole the card may have the password too.', 'Staff manage cards, but can’t make purchases or spend anyone’s points.', 'The gateway signs in as an app, not a person, and can’t look at cards.'];

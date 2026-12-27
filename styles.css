@@ -192,6 +192,21 @@ h1 .l2{color:var(--accent);transition:color .25s}
 .cells.twelve .move{background:color-mix(in srgb,var(--warn) 55%,var(--bg));border-color:var(--warn)}
 .cells.twelve .yes{background:color-mix(in srgb,var(--ok) 70%,var(--bg))}
 .cells.twelve .copy{outline:2px solid var(--warn);outline-offset:1px}
+.v-raft{width:100%;height:100%;padding:.5rem 0}
+.v-raft path{stroke:var(--line2);stroke-width:1.5;transition:stroke .3s,stroke-dashoffset .3s}
+.v-raft circle{fill:var(--panel);stroke:var(--ok);stroke-width:2.5;transition:fill .3s,stroke .3s}
+.v-raft .n0{fill:var(--ok)}
+.live .v-raft .cut{stroke:var(--bad);stroke-dasharray:3 5}
+.live .v-raft :is(.n0,.n1){fill:var(--panel);stroke:var(--bad)}
+.live .v-raft .n3{fill:var(--ok);transition-delay:.45s}
+.sim{margin-top:1.6rem}
+.sim img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+/* Set on the parent: the simulator has its own --panel, so setting these on it would make them refer to themselves. */
+.sim{--sb-ink:var(--text);--sb-soft:var(--muted);--sb-line:var(--line2);--sb-panel:var(--panel);--sb-sunk:var(--bg)}
+split-brain{display:block}
+.rules td:last-child,.rules th:last-child{text-align:right;padding-right:0}
+.rules td:nth-child(2){color:var(--muted)}
+.rules :is(td,th){line-height:1.35;font-size:.9375rem;vertical-align:top}
 .v-ring{display:grid;gap:1.3rem;padding:0 1.5rem}
 .v-ring div{display:grid;grid-template-columns:1fr auto;gap:.4rem;font-size:.875rem;container-type:inline-size}
 .v-ring b{font-weight:600}
