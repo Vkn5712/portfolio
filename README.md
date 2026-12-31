@@ -1,27 +1,13 @@
-# Vishnu K Nair, portfolio
+# Portfolio
 
-Static site: `index.html`, `styles.css`, `script.js` and `field.js`. No build step, no dependencies. Geist is in `fonts/` under its open licence.
+My portfolio site, live at https://vishnuknair.vercel.app. Plain HTML, CSS and JavaScript with no framework and no build step. Vercel publishes it on every push to `main`.
 
-## Preview locally
+Run it with any static server, for example `python3 -m http.server`.
 
-    python -m http.server 5178
-
-then open http://localhost:5178
-
-## Deploy
-
-**Through the GitHub repo (Vercel redeploys on push):** copy these files into the `portfolio` repo, replacing the old ones, then commit and push.
-
-**Or with the Vercel CLI:** `npx vercel --prod` from this folder.
-
-Live at https://vishnuknair.vercel.app. If the domain changes, update the `canonical`, `og:url` and `og:image` tags in `index.html`.
-
-## What is where
-
-- `index.html`: all text. Each project has a tile and a `<dialog>` with its case. Link straight to one with its id, for example `/#ledger`.
-- `field.js`: the 3D field of points (plain WebGL). It reacts to the cursor, clicks and the state of the simulated service.
-- `script.js`: terminal commands (`C`), the drill (`KINDS`, timings from CI run 49003420766 of ledger-reliability-lab), project demos, bug hunt, skill map and the Ctrl K menu.
-- `splitbrain.js`: the simulator from the splitbrain repo, copied from its published page. Copy it again to update it. It loads only when its project is opened.
+- `index.html`: all the content. Each project is an `<article class="case">`, and its name in the list on the left opens it. Links such as `/#card` go straight to one.
+- `styles.css`: both themes. Colour is kept for stress and test results; everything else is black, white and grey.
+- `script.js`: the project list, the demos, the terminal and its payments service drill, the bug hunt, the skills list, the theme button and search.
+- `specimen.js`: the plastic bar at the top, drawn with WebGL. `img/stress-*.png` hold the stress in the bar, solved with plane-stress finite elements (16 bits across red and green). `img/fringes.png` holds the colour that polarised white light shows for each amount of stress. `img/specimen-*.webp` are stills for browsers without WebGL.
+- `splitbrain.js`: the simulator from the splitbrain repo, copied from its published page. Copy it again to update it. It runs only while its project is open.
 - `Vishnu_K_Nair_Resume.pdf`: the résumé the page offers. Keep the file name, and replace the preview in `img/resume.webp` when it changes. `resume/` holds older versions for each role, which the page no longer links to.
-
-Visitors who ask their device for reduced motion get a still version. Without JavaScript, project tiles link to GitHub.
+- `fonts/`: Atkinson Hyperlegible Next and Mono, under the SIL Open Font License (`OFL.txt`).

@@ -26,8 +26,8 @@ $('[data-copy]').addEventListener('click', copyEmail);
 function syncTheme() {
   const light = root.dataset.theme === 'light';
   $('[data-theme-toggle]').setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
-  $('meta[name=theme-color]').content = light ? '#f5f7f6' : '#08090b';
-  Field.theme();
+  $('meta[name=theme-color]').content = light ? '#ffffff' : '#000000';
+  Specimen.draw();
 }
 function toggleTheme() {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -73,7 +73,7 @@ const Drill = (() => {
   function start(id) {
     if (phase !== 'idle') return false;
     k = KINDS[id]; phase = 'broken'; clock = 0; failed = 0; next = 0; auto = false;
-    root.dataset.state = k.state; if (k.state === 'bad') Field.state('bad');
+    root.dataset.state = k.state;
     tell('broke', k.broke); return true;
   }
   function fix(self) {
@@ -81,7 +81,7 @@ const Drill = (() => {
     auto = self === true; phase = 'fixing'; fixedAt = clock; tell('fixing', `${k.fix}…`); return true;
   }
   function finish() {
-    phase = 'idle'; delete root.dataset.state; Field.state('ok');
+    phase = 'idle'; delete root.dataset.state;
     let m = k.done + ' ';
     if (auto) m = 'You left it running, so I applied the runbook fix. ' + m;
     m += k.ci ? `You lost ${fmt(failed)} requests. My scripted CI run lost ${fmt(k.ci)}.${failed < k.ci ? ' You were faster.' : ''}` : 'No request failed, here or in CI.';
@@ -122,7 +122,7 @@ const Drill = (() => {
   requestAnimationFrame(loop);
   setInterval(() => { if (calm.matches) { if (phase !== 'idle') tick(SPEED / 2); cvs.filter(c => c.seen).forEach(draw); } }, 500);
 
-  const api = { start, fix, on: f => subs.push(f), get phase() { return phase; }, get ready() { return phase === 'broken' && next > 0; }, get fixName() { return k?.fix; }, get clock() { return clock; }, get failed() { return failed; } };
+  const api = { start, fix, on: f => subs.push(f), get phase() { return phase; }, get ready() { return phase === 'broken' && next > 0; }, get fixName() { return k?.fix; }, get clock() { return clock; }, get failed() { return failed; }, get state() { return k?.state; } };
   return api;
 })();
 {
@@ -140,100 +140,43 @@ const Drill = (() => {
   });
 }
 
-/* ---------- Headline: "break it." falls apart when the service is down ---------- */
-{
-  const s = $('[data-shatter]'), text = s.textContent;
-  const fall = [[-.05, .1, -9], [.02, .24, 14], [.0, .06, -5], [.03, .3, 22], [-.02, .14, -16], [0, 0, 0], [.02, .34, 28], [.04, .16, -20], [.2, .42, 60]];
-  s.innerHTML = `<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${text}</span><span aria-hidden="true">${[...text].map((c, i) => {
-    const [x, y, r] = fall[i % fall.length];
-    return c === ' ' ? ' ' : `<i style="--x:${x}em;--y:${y}em;--r:${r}deg">${c}</i>`;
-  }).join('')}</span>`;
-  s.addEventListener('pointerenter', () => s.classList.add('poke'));
-  s.addEventListener('pointerleave', () => s.classList.remove('poke'));
-  // Clicking empty space in the hero breaks a patch of the field.
-  $('.hero').addEventListener('click', e => { if (!e.target.closest('a,button,input,.term')) Field.click(e.clientX, e.clientY); });
+/* ---------- Projects: pick one from the list and it opens beside it, or under its name on a small screen ---------- */
+const NAMES = Object.fromEntries($$('.index a').map(a => [a.dataset.case, a.textContent]));
+const small = matchMedia('(max-width:900px)');
+let current = null;
+function place() {
+  $$('.index a').forEach(a => { const c = document.getElementById(a.dataset.case); (small.matches ? a.parentElement : $('[data-panels]')).append(c); });
 }
-
-/* ---------- Project cases: a tile grows into its case ---------- */
-const NAMES = Object.fromEntries($$('.tile').map(t => [t.id, $('h3', t).textContent]));
-function openCase(id, from) {
-  const d = document.getElementById(`case-${id}`); if (!d || d.open) return;
-  const prev = $('dialog[open]'), tile = from || (prev ? null : document.getElementById(id));
-  const show = () => { prev?.close(); d.showModal(); d.scrollTop = 0; root.style.overflow = 'hidden'; };
-  const vis = tile && (r => r.bottom > 0 && r.top < innerHeight)(tile.getBoundingClientRect());
-  if (vis && document.startViewTransition && !calm.matches) {
-    tile.style.viewTransitionName = 'case';
-    const v = document.startViewTransition(() => { tile.style.viewTransitionName = ''; show(); d.style.viewTransitionName = 'case'; });
-    v.finished.finally(() => { d.style.viewTransitionName = ''; });
-  } else show();
-  d.dispatchEvent(new CustomEvent('case'));
+function show(id) {
+  if (id === current) return;
+  current = id;
+  $$('.case').forEach(c => { c.hidden = c.id !== id; });
+  $$('.index a').forEach(a => a.dataset.case === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (id) document.getElementById(id).dispatchEvent(new CustomEvent('case'));
 }
-function closeCase(d) {
-  const id = d.id.slice(5), tile = document.getElementById(id);
-  const hide = () => { d.close(); root.style.overflow = ''; };
-  const vis = !tile.hidden && (r => r.bottom > 0 && r.top < innerHeight)(tile.getBoundingClientRect());
-  if (vis && document.startViewTransition && !calm.matches) {
-    d.style.viewTransitionName = 'case';
-    const v = document.startViewTransition(() => { d.style.viewTransitionName = ''; hide(); tile.style.viewTransitionName = 'case'; });
-    v.finished.finally(() => { tile.style.viewTransitionName = ''; });
-  } else hide();
+function openCase(id, focus = true) {
+  show(id);
+  try { history.replaceState(null, '', `#${id}`); } catch { /* sandboxed preview */ }
+  const at = small.matches ? $(`.index a[data-case=${id}]`) : $('[data-bench]');
+  const top = at.getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight * .4 || small.matches) at.scrollIntoView();
+  if (focus) $('h3', document.getElementById(id)).focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-case]');
-  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openCase(a.dataset.case); return; }
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    if (small.matches && a.dataset.case === current && a.closest('.index')) show(null); else openCase(a.dataset.case, !a.closest('.index'));
+    return;
+  }
   const n = e.target.closest('[data-next]'); if (n) openCase(n.dataset.next);
 });
-$$('.case').forEach(d => {
-  $('[data-close]', d).addEventListener('click', () => closeCase(d));
-  d.addEventListener('cancel', e => { e.preventDefault(); closeCase(d); });
-  d.addEventListener('click', e => { if (e.target === d) closeCase(d); });
-});
-if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
-
-/* ---------- Tiles: tilt, spotlight, live previews, filter ---------- */
-{
-  const tiles = $$('.tile'), box = $('[data-bento]'), btns = $$('[data-filter]');
-  tiles.forEach(t => {
-    if (hover.matches) {
-      t.addEventListener('pointerenter', () => t.classList.add('live'));
-      t.addEventListener('focusin', () => t.classList.add('live'));
-      t.addEventListener('focusout', () => t.classList.remove('live'));
-      t.addEventListener('pointermove', e => {
-        const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        t.style.setProperty('--mx', `${x * 100}%`); t.style.setProperty('--my', `${y * 100}%`);
-        if (!calm.matches) { t.style.setProperty('--ry', `${(x - .5) * 5}deg`); t.style.setProperty('--rx', `${(.5 - y) * 5}deg`); }
-      });
-      t.addEventListener('pointerleave', () => { t.classList.remove('live'); t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); });
-    }
-  });
-  if (!hover.matches) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: .6 });
-    tiles.forEach(t => io.observe(t));
-  }
-  const apply = f => {
-    let n = 0;
-    tiles.forEach(t => { t.hidden = f !== 'all' && !t.dataset.cat.split(' ').includes(f); if (!t.hidden) n++; });
-    box.classList.toggle('few', f !== 'all');
-    const last = tiles.filter(t => !t.hidden)[n - 1];   // an odd one out fills its row
-    tiles.forEach(t => t.classList.toggle('alone', f !== 'all' && n % 2 === 1 && t === last));
-  };
-  btns.forEach(b => b.addEventListener('click', () => {
-    press(btns, b);
-    if (document.startViewTransition && !calm.matches) {
-      tiles.forEach(t => { t.style.viewTransitionName = `t-${t.id}`; });
-      document.startViewTransition(() => apply(b.dataset.filter)).finished.finally(() => tiles.forEach(t => { t.style.viewTransitionName = ''; }));
-    } else apply(b.dataset.filter);
-  }));
-
-  // Spectrum trace on the instrument tile.
-  const tr = $('[data-spec]'), tile = tr.closest('.tile');
-  const trace = () => { let d = ''; for (let x = 0; x <= 300; x += 3) d += `${x ? 'L' : 'M'}${x} ${(98 - 78 * Math.exp(-(((x - 150) / 13) ** 2)) - Math.random() * 13).toFixed(1)}`; tr.setAttribute('d', d); };
-  trace(); setInterval(() => { if (tile.classList.contains('live') && !calm.matches) trace(); }, 90);
-}
+small.addEventListener('change', () => { place(); if (!small.matches && !current) show('splitbrain'); });
+place();
 
 /* ---------- Terminal ---------- */
 {
-  const term = $('[data-term]'), out = $('[data-out]'), form = $('[data-term-form]'), input = $('#cmd'), chips = $('[data-chips]'), title = $('[data-term-title]');
+  const term = $('[data-term]'), out = $('[data-out]', term), form = $('[data-term-form]'), input = $('#cmd'), chips = $('[data-chips]'), title = $('[data-term-title]');
   const history = []; let at = 0, busy = Promise.resolve();
   const print = (text, cls = '') => { const p = document.createElement('p'); p.className = cls; p.textContent = text; out.append(p); while (out.children.length > 120) out.firstChild.remove(); out.scrollTop = out.scrollHeight; return p; };
   const link = (p, text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); p.append(b); out.scrollTop = out.scrollHeight; };
@@ -283,7 +226,7 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
     const [name, ...rest] = line.toLowerCase().split(/\s+/), arg = rest.join(' ') || undefined;
     Object.hasOwn(C, name) ? C[name](arg) : print(`${name}: not a command. Try: help`, 'warn');
   }
-  form.addEventListener('submit', e => { e.preventDefault(); stop = true; run(input.value); input.value = ''; });
+  form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' && at > 0) { e.preventDefault(); input.value = history[--at]; }
     else if (e.key === 'ArrowDown') { e.preventDefault(); at = Math.min(history.length, at + 1); input.value = history[at] || ''; }
@@ -291,42 +234,24 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
       const hit = Object.keys(C).find(c => c.startsWith(input.value.toLowerCase()) && c !== input.value); if (hit) { e.preventDefault(); input.value = hit + ' '; }
     }
   });
-  let stop = false;
-  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop = true; run(b.dataset.cmd); } });
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { run(b.dataset.cmd); } });
 
   let clockTimer;
   Drill.on((type, msg, d) => {
     print(msg, { broke: 'bad', alert: 'warn', fixing: 'dim', done: 'ok' }[type]);
     clearInterval(clockTimer);
     if (d.phase === 'idle') {
-      title.textContent = 'vishnu@portfolio';
+      title.textContent = 'Healthy, 20 requests a second';
       setChips([['break db', 'break db'], ['break lock', 'break lock'], ['break index', 'break index'], ['open ledger', 'open ledger']]);
     } else {
-      const show = () => { title.textContent = `down for ${Math.floor(d.clock)} s, ${fmt(d.failed)} requests failed`; };
+      const show = () => { title.textContent = `${d.state === 'warn' ? 'Slow' : 'Down'} for ${Math.floor(d.clock)} s, ${fmt(d.failed)} requests failed`; };
       show(); clockTimer = setInterval(show, 100);
       setChips(d.ready ? [[d.fixName.toLowerCase(), 'fix', true]] : [[d.phase === 'fixing' ? 'recovering' : 'waiting for the alert', 'fix', false, true]]);
     }
   });
 
-  // Tilt towards the cursor.
-  if (hover.matches && !calm.matches) addEventListener('pointermove', e => {
-    if (scrollY > innerHeight) return;
-    term.style.setProperty('--ry', `${(e.clientX / innerWidth - .5) * 7}deg`); term.style.setProperty('--rx', `${(.5 - e.clientY / innerHeight) * 5}deg`);
-  }, { passive: true });
-
-  // A short opening, typed once.
-  (async () => {
-    const p = print('', 'cmd');
-    for (const c of 'whoami') { if (calm.matches || stop) break; p.textContent += c; await wait(70); }
-    p.textContent = 'whoami'; if (!stop) await wait(calm.matches ? 0 : 260);
-    const lines = ['Vishnu K Nair, solution engineer at TestMu AI', 'I keep a payments service running in here.', 'It’s healthy. Go on, break it.'];
-    const after = p.nextSibling;
-    if (after) return;
-    print(lines[0]); if (!stop) await wait(calm.matches ? 0 : 240); if (stop) return;
-    print(lines[1], 'dim'); await wait(calm.matches ? 0 : 240); if (stop) return;
-    print(lines[2], 'ok');
-    $('button', chips)?.classList.add('hot');
-  })();
+  print('This service is healthy. Break it and see what the monitoring does.', 'dim');
+  $('button', chips).classList.add('hot');
 }
 
 /* ---------- Case demos ---------- */
@@ -346,7 +271,7 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
     out.textContent = on ? 'Three approved, seven declined. The limit holds.' : 'All ten approved. The card has spent ₹10,000 against a ₹3,000 limit.';
   };
   opts.forEach(b => b.addEventListener('click', () => { on = b.dataset.lock === 'on'; press(opts, b); show(); }));
-  $('[data-run]', ex).addEventListener('click', show); $('#case-card').addEventListener('case', show); show();
+  $('[data-run]', ex).addEventListener('click', show); $('#card').addEventListener('case', show); show();
 }
 {
   const html = rows => rows.map(n => `<div class="bar"><span>${n}</span><i style="--v:0"></i><b></b></div>`).join('');
@@ -385,18 +310,19 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
 }
 
 {
-  // Splitbrain: the simulator from its own repo, loaded and started only while its case is open.
-  const d = $('#case-splitbrain'), box = $('[data-sim]'), still = box.innerHTML;
-  let el = null;
+  // Splitbrain: the simulator from its own repo, running only while its panel is on the screen and open.
+  const c = $('#splitbrain'), box = $('[data-sim]'), still = box.innerHTML;
+  let el = null, near = false;
   const theme = () => el?.setAttribute('theme', root.dataset.theme === 'light' ? 'light' : 'dark');
   const sync = async () => {
-    if (!d.open) { if (el) { el = null; box.innerHTML = still; } return; }
-    if (el) return;
+    if (c.hidden) { if (el) { el = null; box.innerHTML = still; } return; }
+    if (el || !near) return;
     try { await import('./splitbrain.js'); } catch { return; }   // the picture and link stay
-    if (!d.open || el) return;
+    if (c.hidden || el) return;
     el = document.createElement('split-brain'); theme(); box.replaceChildren(el);
   };
-  new MutationObserver(sync).observe(d, { attributeFilter: ['open'] }); sync();
+  new MutationObserver(sync).observe(c, { attributeFilter: ['hidden'] });
+  new IntersectionObserver(es => { near = es.at(-1).isIntersecting; sync(); }, { rootMargin: '0px' }).observe(c);
   new MutationObserver(theme).observe(root, { attributeFilter: ['data-theme'] });
 }
 {
@@ -473,25 +399,16 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
   reset();
 }
 
-/* ---------- Skill map ---------- */
+/* ---------- Skills ---------- */
 {
-  const map = $('[data-map]'), svg = $('[data-wires]'), btns = $$('[data-skills] button'), nodes = $$('[data-node]'), out = $('[data-map-out]');
-  let cur;
-  const wires = () => {
-    if (!cur) return;
-    const m = map.getBoundingClientRect(), a = cur.getBoundingClientRect(), x1 = a.right - m.left, y1 = a.top + a.height / 2 - m.top;
-    svg.innerHTML = nodes.filter(n => n.classList.contains('on')).map(n => {
-      const r = n.parentElement.getBoundingClientRect(), x2 = r.left - m.left + 4, y2 = r.top + r.height / 2 - m.top, c = (x2 - x1) * .5;
-      return `<path pathLength="1" d="M${x1} ${y1}C${x1 + c} ${y1} ${x2 - c} ${y2} ${x2} ${y2}"/>`;
-    }).join('');
-  };
+  const btns = $$('[data-skills] button'), nodes = $$('[data-node]'), out = $('[data-map-out]');
   const set = b => {
-    if (b === cur) return; cur = b; press(btns, b);
-    const ids = b.dataset.p.split(' '); nodes.forEach(n => n.classList.toggle('on', ids.includes(n.dataset.node)));
-    out.textContent = `${b.textContent}: used in ${ids.length} ${ids.length === 1 ? 'place' : 'places'}`; wires();
+    press(btns, b);
+    const ids = b.dataset.p.split(' '); nodes.forEach(n => { n.parentElement.hidden = !ids.includes(n.dataset.node); });
+    out.textContent = `${b.textContent}, used in ${ids.length} ${ids.length === 1 ? 'place' : 'places'}`;
   };
   btns.forEach(b => { b.addEventListener('click', () => set(b)); b.addEventListener('focus', () => set(b)); if (hover.matches) b.addEventListener('pointerenter', () => set(b)); });
-  new ResizeObserver(wires).observe(map); set(btns[0]); new IntersectionObserver(wires).observe(map);
+  set(btns[0]);
 }
 
 /* ---------- Current section in the nav ---------- */
@@ -508,13 +425,13 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
 {
   const pal = $('[data-palette]'), input = $('[data-palette-input]'), list = $('[data-palette-list]');
   const web = u => () => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.click(); };
-  const drill = id => () => { goTo('top'); Drill.start(id); };
+  const drill = id => () => { goTo('drill'); Drill.start(id); };
   const ALL = [
-    ...[['Work', 'work'], ['Experience', 'experience'], ['Bug hunt', 'how'], ['Skills', 'skills'], ['Résumé', 'resume'], ['Contact', 'contact']].map(([n, i]) => [n, 'Go to', () => goTo(i)]),
+    ...[['Work', 'work'], ['Experience', 'experience'], ['Find the bad commit', 'how'], ['Payments service drill', 'drill'], ['Skills', 'skills'], ['Résumé', 'resume'], ['Contact', 'contact']].map(([n, i]) => [n, 'Go to', () => goTo(i)]),
     ['Download résumé', 'Download', getCV],
     ...Object.entries(NAMES).map(([i, n]) => [n, 'Project', () => openCase(i)]),
     ['Kill the database', 'Break', drill('db')], ['Lock a table', 'Break', drill('lock')], ['Drop an index', 'Break', drill('index')],
-    ['Copy email address', 'Action', copyEmail], ['Switch theme', 'Action', toggleTheme],
+    ['Pull the plastic bar', 'Break', () => { goTo('top'); Specimen.pull(); }], ['Copy email address', 'Action', copyEmail], ['Switch theme', 'Action', toggleTheme],
     ['GitHub', 'Open', web('https://github.com/Vkn5712')], ['LinkedIn', 'Open', web('https://www.linkedin.com/in/vishnuknair2003/')], ['LeetCode', 'Open', web('https://leetcode.com/u/CODE_VR')]
   ];
   let shown = ALL, at = 0;
@@ -523,7 +440,7 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
     const q = input.value.trim().toLowerCase(); shown = ALL.filter(c => `${c[0]} ${c[1]}`.toLowerCase().includes(q)); at = 0;
     list.innerHTML = shown.length ? shown.map((c, i) => `<li role="option" id="c-${i}">${c[0]}<span>${c[1]}</span></li>`).join('') : '<li role="option" aria-disabled="true">Nothing matches. Try a project name.</li>'; mark();
   };
-  const open = () => { if (pal.open) return; const c = $('.case[open]'); if (c) { c.close(); root.style.overflow = ''; } pal.showModal(); input.value = ''; render(); };
+  const open = () => { if (pal.open) return; pal.showModal(); input.value = ''; render(); };
   const go = i => { const c = shown[i]; pal.close(); c?.[2](); };
   $('[data-palette-open]').addEventListener('click', open);
   input.addEventListener('input', render);
@@ -536,3 +453,6 @@ if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1));
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : open(); } });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $('.search kbd').textContent = '⌘K';
 }
+
+/* ---------- Open a project from the address, or the first one where there is room ---------- */
+if (NAMES[location.hash.slice(1)]) openCase(location.hash.slice(1), false); else show(small.matches ? null : 'splitbrain');

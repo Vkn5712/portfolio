@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vishnu K Nair, software engineer and SDET</title>
-<meta name="claude:search" content="Dark, interactive portfolio of a software engineer and SDET. A 3D field of points reacts to the cursor, a working terminal breaks and fixes a simulated service, and project tiles expand into live demos. Near-black with green, plus a light theme.">
-<meta name="description" content="Vishnu K Nair is a solution engineer at TestMu AI who builds backend services, test automation and AI tools in Java, C++, Python and TypeScript, then breaks them on purpose.">
+<meta name="claude:search" content="Interactive portfolio of a software engineer and SDET. It opens with a clear plastic bar that visitors pull until it snaps, with bands of colour showing the stress. Projects open from a list with working demos beside them, and there is a terminal, a bug hunt and a skills list. Black or white, with colour only for stress and test results.">
+<meta name="description" content="Vishnu K Nair is a solution engineer at TestMu AI who builds backend services, test automation and AI tools in Java, C++, Python and TypeScript, and tests them at their corners.">
 <meta name="author" content="Vishnu K Nair">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://vishnuknair.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vishnu K Nair, software engineer and SDET">
-<meta property="og:description" content="I build software, then I try to break it. Open the terminal and break something yourself.">
+<meta property="og:description" content="I build software and test its corners. Twelve projects, nine with a demo you can try on the page.">
 <meta property="og:url" content="https://vishnuknair.vercel.app/">
 <meta property="og:image" content="https://vishnuknair.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>
 // Set the theme before the first paint. Dark is the default; a saved choice wins.
@@ -39,10 +39,9 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas class="field" data-field aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="brand" href="#top"><span aria-hidden="true">vk</span><b>Vishnu K Nair</b></a>
+  <a class="brand" href="#top">Vishnu K Nair</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
@@ -50,741 +49,585 @@ try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark'
     <a href="#contact">Contact</a>
   </nav>
   <button type="button" class="search" data-palette-open><span>Search</span><kbd>Ctrl K</kbd></button>
-  <button type="button" class="icon" data-theme-toggle aria-label="Switch to light theme">
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-  </button>
-  <a class="btn small" href="#resume">Résumé</a>
+  <button type="button" class="theme" data-theme-toggle aria-label="Switch to light theme"><svg aria-hidden="true" class="sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg aria-hidden="true" class="moon" viewbox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></button>
 </header>
 
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="title">
-  <div class="wrap">
-    <p class="open-to"><i aria-hidden="true"></i>Open to SDE, SDET and automation roles, India or remote</p>
-    <h1 id="title"><span class="l1">I build software,</span> <span class="l2">then I try to <span class="shatter" data-shatter>break it.</span></span></h1>
-    <div class="hero-row">
-      <div class="hero-copy">
-        <p class="lede">I’m Vishnu, a solution engineer at <strong>TestMu AI</strong> (formerly LambdaTest), where I debug customer test automation across 10,000+ real device, browser and OS combinations. On my own time I build backend services, test frameworks and AI tools, crash their databases on purpose and write the postmortems.</p>
-        <div class="row">
-          <a class="btn" href="#work">See my work</a>
-          <a class="btn ghost" href="Vishnu_K_Nair_Resume.pdf" download>Download résumé</a>
-          <a class="icon" href="https://github.com/Vkn5712" target="_blank" rel="noopener" aria-label="GitHub"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1.1-2.8-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 0 1 5.2 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.7.7 1.1 1.7 1.1 2.8 0 3.9-2.4 4.8-4.7 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></svg></a>
-          <a class="icon" href="https://www.linkedin.com/in/vishnuknair2003/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3A1.5 1.5 0 0 0 3 4.500v15A1.500 1.500 0 0 0 4.500 21h15a1.500 1.500 0 0 0 1.500-1.500v-15A1.500 1.500 0 0 0 19.500 3zM7 6.200a1.400 1.400 0 1 1 0 2.800 1.400 1.400 0 0 1 0-2.800zM5.800 10.200h2.400V18H5.800zm4 0h2.300v1.100c.4-.7 1.200-1.300 2.500-1.300 2.500 0 3 1.600 3 3.700V18h-2.400v-3.800c0-.9 0-2-1.300-2s-1.600 1-1.600 2V18H9.800z"/></svg></a>
-          <a class="icon" href="https://leetcode.com/u/CODE_VR" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L6.500 10.700a3.600 3.600 0 0 0 0 5.100l3.200 3.200a3.600 3.600 0 0 0 5.100 0l2-2M10.500 13.200H20M16.800 8.800l-2-1.900"/></svg></a>
-        </div>
-      </div>
-      <div class="term" data-term>
-        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span data-term-title>vishnu@portfolio</span></div>
-        <div class="term-out" data-out role="log" aria-label="Terminal output" tabindex="0"></div>
-        <form class="term-in" data-term-form>
-          <label for="cmd">$</label>
-          <input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command, for example help" placeholder="type help, or pick one below">
-        </form>
-        <div class="chips" data-chips>
-          <button type="button" data-cmd="break db">break db</button>
-          <button type="button" data-cmd="projects">projects</button>
-          <button type="button" data-cmd="whoami">whoami</button>
-          <button type="button" data-cmd="help">help</button>
-        </div>
-      </div>
+  <div class="specimen" data-specimen>
+    <div class="stage" data-stage role="img" aria-label="A clear plastic bar with the words “It works.” cut through it, held in two grips. Bands of colour show the stress, which gathers at the corners of the letters.">
+      <picture><source media="(max-width:759px)" srcset="img/specimen-tall.webp"><img src="img/specimen-wide.webp" width="2000" height="467" alt=""></picture>
+      <canvas aria-hidden="true"></canvas>
+      <i class="grip fixed" aria-hidden="true"></i><i class="grip" data-grip aria-hidden="true"></i>
+    </div>
+    <div class="wrap controls">
+      <p role="status" data-load-out>Pull the grip. Colour shows stress, and it crowds into the corners.</p>
+      <label>Pull <input type="range" min="0" max="100" value="42" data-load></label>
+      <button type="button" class="btn ghost" data-pull>Pull until it snaps</button>
     </div>
   </div>
-</section>
-
-<section class="wrap stats" aria-label="Highlights">
-  <dl>
-    <div><dt>device, browser and OS combinations I debug on at TestMu AI</dt><dd>10,000+</dd></div>
-    <div><dt>GATE CSE qualified, 2025 and 2026</dt><dd>2x</dd></div>
-    <div><dt>UI, API, BDD and database tests in one Java framework</dt><dd>78</dd></div>
-    <div><dt>requests failed in a Kubernetes rolling restart, out of 2,439</dt><dd>0</dd></div>
-  </dl>
+  <div class="wrap intro">
+    <h1 id="title">I build software and test its corners.</h1>
+    <div>
+      <p class="lede">I’m Vishnu, a solution engineer at TestMu AI (formerly LambdaTest), where I debug customer test automation across 10,000+ real device, browser and OS combinations. On my own time I build backend services, test frameworks and AI tools, crash their databases on purpose and write the postmortems.</p>
+      <div class="row">
+        <a class="btn" href="#work">See my projects</a>
+        <a class="btn ghost" href="Vishnu_K_Nair_Resume.pdf" download>Download résumé</a>
+      </div>
+      <p class="open-to">Open to SDE, SDET and automation roles, in India or remote.</p>
+    </div>
+  </div>
 </section>
 
 <section class="wrap block" id="work" aria-labelledby="work-title">
-  <div class="head">
-    <div>
-      <h2 id="work-title">Projects you can poke at.</h2>
-      <p class="sub">Open one for the story, the code and a working demo.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="backend" aria-pressed="false">Backend and systems</button>
-      <button type="button" data-filter="testing" aria-pressed="false">Test automation</button>
-      <button type="button" data-filter="ai" aria-pressed="false">AI</button>
-    </div>
-  </div>
-  <div class="bento" data-bento>
-      <article class="tile w7" id="splitbrain" data-cat="backend">
-        <div class="vis" aria-hidden="true"><svg class="v-raft" viewBox="0 0 300 124"><path d="M150.0 12.0L209.0 46.5"/><path class="cut" d="M150.0 12.0L186.4 102.5"/><path class="cut" d="M150.0 12.0L113.6 102.5"/><path class="cut" d="M150.0 12.0L91.0 46.5"/><path class="cut" d="M209.0 46.5L186.4 102.5"/><path class="cut" d="M209.0 46.5L113.6 102.5"/><path class="cut" d="M209.0 46.5L91.0 46.5"/><path d="M186.4 102.5L113.6 102.5"/><path d="M186.4 102.5L91.0 46.5"/><path d="M113.6 102.5L91.0 46.5"/><circle class="n0" cx="150.0" cy="12.0" r="10"/><circle class="n1" cx="209.0" cy="46.5" r="10"/><circle class="n2" cx="186.4" cy="102.5" r="10"/><circle class="n3" cx="113.6" cy="102.5" r="10"/><circle class="n4" cx="91.0" cy="46.5" r="10"/></svg></div>
-        <p class="kind">Distributed systems</p>
-        <h3><a href="https://github.com/Vkn5712/splitbrain" data-case="splitbrain">Splitbrain</a></h3>
+  <h2 id="work-title">Twelve projects, nine you can try right here</h2>
+  <div class="bench" data-bench>
+    <nav class="index" aria-label="Projects">
+      <div><h3>Backend and systems</h3><ul><li><a href="#splitbrain" data-case="splitbrain">Splitbrain</a></li><li><a href="#hub" data-case="hub">PLM to ERP Integration Hub</a></li><li><a href="#card" data-case="card">Card Rewards API</a></li><li><a href="#ledger" data-case="ledger">Ledger Reliability Lab</a></li><li><a href="#cpp" data-case="cpp">Embedded C/C++ Primitives</a></li><li><a href="#run" data-case="run">Serverless Run Tracker</a></li></ul></div>
+      <div><h3>Test automation</h3><ul><li><a href="#ecom" data-case="ecom">E-commerce Test Framework</a></li><li><a href="#playwright" data-case="playwright">Playwright with AI Triage</a></li><li><a href="#instrument" data-case="instrument">Instrument Test Framework</a></li><li><a href="#shopify" data-case="shopify">Shopify Store QA</a></li><li><a href="#ios" data-case="ios">iOS Test Automation</a></li></ul></div>
+      <div><h3>AI</h3><ul><li><a href="#rag" data-case="rag">Bengaluru Rental RAG Agent</a></li></ul></div>
+    </nav>
+    <div class="panels" data-panels>
+    <article class="case" id="splitbrain" aria-labelledby="t-splitbrain">
+      <header>
+        <h3 id="t-splitbrain" tabindex="-1">Splitbrain</h3>
         <p class="line">A replicated database built on Raft from scratch. Kill its servers, cut its network and see if you can make it lose data.</p>
         <p class="fig"><b>0 failures</b> in 101,959 random disaster runs</p>
-      </article>
-      <article class="tile w5" id="ledger" data-cat="backend">
-        <div class="vis" aria-hidden="true"><canvas class="stream" data-stream></canvas></div>
-        <p class="kind">Backend and SRE</p>
-        <h3><a href="https://github.com/Vkn5712/ledger-reliability-lab" data-case="ledger">Ledger Reliability Lab</a></h3>
-        <p class="line">A payments API that CI breaks on purpose, to prove the alerts and the runbook work.</p>
-        <p class="fig"><b>0 of 2,439</b> requests failed in a rolling restart</p>
-      </article>
-      <article class="tile w5" id="hub" data-cat="backend">
-        <div class="vis" aria-hidden="true"><div class="v-hub"><span>PLM</span><span>Hub</span><span>ERP</span><i></i><i></i><i></i><i></i></div></div>
-        <p class="kind">Backend and integration</p>
-        <h3><a href="https://github.com/Vkn5712/plm-erp-integration-hub" data-case="hub">PLM to ERP Integration Hub</a></h3>
+      </header>
+      <div class="sim" data-sim>
+        <a href="https://vkn5712.github.io/splitbrain/" rel="noopener" target="_blank"><img alt="Splitbrain running five servers, with the network cut in two and server 5 elected leader. Opens the full page." height="630" loading="lazy" src="img/splitbrain.webp" width="1200"/></a>
+      </div>
+
+      <div class="story">
+        <div class="text"><p>Five servers keep the same data, and a write that was confirmed must survive crashes and network splits. Raft is the method behind etcd, the store inside Kubernetes.</p>
+<ul>
+<li>The same code runs as real server processes, in a simulator that replays any run exactly, and in the demo above.</li>
+<li>Every answer is checked against what one perfect machine would have said.</li>
+<li>After the leader is killed, writes work again in 0.7 seconds, the median of eight tries. Three servers sharing a laptop take 2,536 writes a second.</li>
+<li>CI runs 49 tests, then 10,000 random disasters it has never tried before.</li>
+<li>It’s a learning project. It has only run on single machines, the set of servers is fixed, and there is no login or encryption.</li>
+</ul></div>
+        <div class="facts">
+          <div class="ex">
+<h4>Do the tests notice a missing rule?</h4>
+<table class="rules">
+<thead><tr><th scope="col">Rule switched off</th><th scope="col">What goes wrong</th><th scope="col">Runs to find it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wait for a majority</th><td>A confirmed write is lost in a network split</td><td>23</td></tr>
+<tr><th scope="row">Save before answering</th><td>A server forgets what it confirmed</td><td>12</td></tr>
+<tr><th scope="row">Remember your vote</th><td>Two leaders in one term</td><td>109</td></tr>
+<tr><th scope="row">Refuse a leader who is behind</th><td>The new leader erases confirmed writes</td><td>3</td></tr>
+<tr><th scope="row">Only count your own entries</th><td>A “safe” entry is overwritten</td><td>276</td></tr>
+<tr><th scope="row">Only erase what conflicts</th><td>A late message erases confirmed entries</td><td>1</td></tr>
+<tr><th scope="row">Check before you answer a read</th><td>An old leader answers from old data</td><td>342</td></tr>
+<tr><th scope="row">Recognise a retry</th><td>One command runs twice</td><td>2</td></tr>
+</tbody>
+</table>
+<p class="cap">Median of nine searches. Two of these slipped past the first version of the fuzzer, which is why each rule can be switched off. Try it above under “Switch off a safety rule”.</p>
+</div>
+          <p class="tech"><b>Built with</b> TypeScript, Node.js 24, Raft, fuzzing, linearizability checking, Web Workers, Playwright</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/splitbrain" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="hub">Next: PLM to ERP Integration Hub</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="hub" aria-labelledby="t-hub">
+      <header>
+        <h3 id="t-hub" tabindex="-1">PLM to ERP Integration Hub</h3>
         <p class="line">Moves engineering changes between two systems over JMS, and gets every one there through crashes.</p>
         <p class="fig"><b>120 of 120</b> changes applied exactly once, with three services killed</p>
-      </article>
-      <article class="tile w7" id="card" data-cat="backend">
-        <div class="vis" aria-hidden="true"><div class="v-card"><i style="--i:0" class="y">Approved</i><i style="--i:1" class="y">Approved</i><i style="--i:2" class="y">Approved</i><i style="--i:3" class="n">Declined</i><i style="--i:4" class="n">Declined</i><i style="--i:5" class="n">Declined</i><i style="--i:6" class="n">Declined</i><i style="--i:7" class="n">Declined</i><i style="--i:8" class="n">Declined</i><i style="--i:9" class="n">Declined</i></div></div>
-        <p class="kind">Backend</p>
-        <h3><a href="https://github.com/Vkn5712/card-rewards-api" data-case="card">Card Rewards API</a></h3>
+      </header>
+      <div class="ex" data-ex="hub">
+<h4>Kill a service while 24 changes are moving</h4>
+<div aria-hidden="true" class="route" data-route=""><span data-n="plm">PLM</span><i></i><span data-n="broker">Broker</span><i></i><span data-n="hub">Hub</span><i></i><span data-n="erp">ERP</span></div>
+<div aria-hidden="true" class="cells twelve" data-cells=""></div>
+<p class="ex-out" data-out="" role="status"></p>
+<div class="row">
+<button class="btn ghost" data-kill="broker" type="button">Kill the broker</button>
+<button class="btn ghost" data-kill="hub" type="button">Kill the hub</button>
+<button class="btn ghost" data-kill="erp" type="button">Kill the ERP</button>
+</div>
+<p class="cap">A simulation. The real test kills all three, once each, while 120 changes are moving: 120 of 120 applied, with no differences between the two systems.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>A released change arrives whole, takes effect once, and is never replaced by an older one. If it can’t arrive, someone is told why and can fix and replay it.</p>
+<ul>
+<li>Two Spring Boot services send through transactional outboxes. The ERP side is Jakarta EE on WildFly and commits its database and the broker together.</li>
+<li>CI runs 35 unit and integration tests, then 20 end-to-end scenarios that include killing services mid-commit.</li>
+<li>A <a href="https://github.com/Vkn5712/plm-erp-integration-hub/blob/HEAD/docs/RCA-latency.md" rel="noopener" target="_blank">root-cause write-up</a> follows a four-second delay down to disk syncs, including the first fix that didn’t help.</li>
+<li>NiFi loads supplier files and Node-RED sends the alerts. The PLM and ERP are small stand-ins, so it has not been connected to a product like SAP.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Java 21, Spring Boot, Jakarta EE, Apache Artemis (JMS), PostgreSQL, NiFi, Node-RED, Prometheus, Docker</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/plm-erp-integration-hub" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="card">Next: Card Rewards API</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="card" aria-labelledby="t-card">
+      <header>
+        <h3 id="t-card" tabindex="-1">Card Rewards API</h3>
         <p class="line">A credit card system in three services: the API, an OAuth2 login server and a customer website.</p>
         <p class="fig"><b>91</b> tests, run on both PostgreSQL and SQL Server</p>
-      </article>
-      <article class="tile w7" id="rag" data-cat="ai">
-        <div class="vis" aria-hidden="true"><div class="v-rag"><p>2BHK near a metro under ₹30k</p><div><i>2 BHK</i><i>near metro</i><i>max ₹30,000</i></div><b style="--w:31%">31%</b><b style="--w:83%" class="hi">83%</b></div></div>
-        <p class="kind">AI</p>
-        <h3><a href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" data-case="rag">Bengaluru Rental RAG Agent</a></h3>
-        <p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p>
-        <p class="fig"><b>31% to 83%</b> precision on unseen questions</p>
-      </article>
-      <article class="tile w5" id="ecom" data-cat="testing">
-        <div class="vis" aria-hidden="true"><div class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i></i><i></i><i></i><i></i></div></div>
-        <p class="kind">Test automation</p>
-        <h3><a href="https://github.com/Vkn5712/ecommerce-test-automation-framework" data-case="ecom">E-commerce Test Framework</a></h3>
-        <p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p>
-        <p class="fig"><b>78</b> tests, and 2 API defects found</p>
-      </article>
-      <article class="tile w4" id="playwright" data-cat="testing ai">
-        <div class="vis" aria-hidden="true"><div class="v-pw"><p>Checkout confirms the order</p><p>Last name is kept</p><p>Each product has its image</p><p>Sort by price works</p></div></div>
-        <p class="kind">Testing and AI</p>
-        <h3><a href="https://github.com/Vkn5712/playwright-ai-test-triage" data-case="playwright">Playwright with AI Triage</a></h3>
-        <p class="line">End-to-end tests plus a reporter that works out why each one failed.</p>
-        <p class="fig"><b>4</b> verdicts, each with evidence</p>
-      </article>
-      <article class="tile w4" id="cpp" data-cat="backend">
-        <div class="vis" aria-hidden="true"><div class="v-ring"><div><span>Lock-free ring</span><b>12.9 ns</b><i class="fast"></i></div><div><span>Mutex queue</span><b>575 ns</b><i class="slow"></i></div></div></div>
-        <p class="kind">Systems</p>
-        <h3><a href="https://github.com/Vkn5712/cpp-embedded-primitives" data-case="cpp">Embedded C/C++ Primitives</a></h3>
+      </header>
+      <div class="stack">
+<div class="ex" data-ex="access">
+<h4>Who is asking?</h4>
+<div aria-label="Caller" class="seg" role="group">
+<button aria-pressed="true" data-who="0" type="button">Cardholder</button>
+<button aria-pressed="false" data-who="1" type="button">Bank staff</button>
+<button aria-pressed="false" data-who="2" type="button">Payment gateway</button>
+</div>
+<ul class="access" data-rows=""></ul>
+<p class="ex-out" data-out="" role="status"></p>
+<p class="cap">The real rules. A test checks every endpoint for each caller, and for nobody at all.</p>
+</div>
+<div class="ex" data-ex="lock">
+<h4>Ten ₹1,000 purchases hit a ₹3,000 limit at once</h4>
+<div aria-label="Row lock" class="seg" role="group">
+<button aria-pressed="true" data-lock="on" type="button">Row lock on</button>
+<button aria-pressed="false" data-lock="off" type="button">Row lock off</button>
+</div>
+<div class="cells ten" data-cells=""></div>
+<p class="ex-out" data-out="" role="status"></p>
+<button class="btn ghost" data-run="" type="button">Send the purchases again</button>
+<p class="cap">Simulated here. With the lock on, a test in the repo fires the same ten and checks that exactly three pass.</p>
+</div>
+</div>
+      <div class="story">
+        <div class="text"><p>Each purchase is one database transaction behind a row lock and an idempotency key, so a retried request never charges twice and parallel purchases never pass the credit limit.</p>
+<ul>
+<li>Login uses OAuth2 with PKCE. On every request the API checks the app, the person’s role and whether it’s their card.</li>
+<li>Redis shares rate limits between instances and caches monthly totals. Purchases still go through when it’s stopped.</li>
+<li>A direct copy of the PostgreSQL design failed all six database checks on SQL Server, so each has its own schema and passes the same tests.</li>
+<li>Browser tests caught a logout bug that only appeared after about four minutes.</li>
+<li>The login server is for demonstration, all data is made up, and nothing has been deployed.</li>
+</ul></div>
+        <div class="facts">
+          <figure class="shot"><img alt="The customer website: available credit, spending by category, redeeming points, and approved and declined transactions" height="960" loading="lazy" src="img/card-portal.webp" width="1100"/><figcaption class="cap">The customer website, with made-up data.</figcaption></figure>
+          <p class="tech"><b>Built with</b> Java 21, Spring Boot, Spring Security, OAuth2, PostgreSQL, SQL Server, Redis, JSP, jQuery, Testcontainers, Playwright, Docker</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/card-rewards-api" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="ledger">Next: Ledger Reliability Lab</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="ledger" aria-labelledby="t-ledger">
+      <header>
+        <h3 id="t-ledger" tabindex="-1">Ledger Reliability Lab</h3>
+        <p class="line">A payments API that CI breaks on purpose, to prove the alerts and the runbook work.</p>
+        <p class="fig"><b>0 of 2,439</b> requests failed in a rolling restart</p>
+      </header>
+      <div class="ex" data-ex="drill">
+<h4>Break it yourself</h4>
+<canvas aria-hidden="true" class="stream" data-stream=""></canvas>
+<p class="ex-out" data-drill-status="" role="status">Healthy. 20 requests a second, none failing.</p>
+<div class="row">
+<button class="btn ghost" data-break="db" type="button">Kill the database</button>
+<button class="btn ghost" data-break="lock" type="button">Lock a table</button>
+<button class="btn ghost" data-break="index" type="button">Drop an index</button>
+<button class="btn" data-fix="" disabled="" hidden="" type="button">Waiting for the alert</button>
+</div>
+<table>
+<thead><tr><th scope="col">Drill</th><th scope="col">Detected</th><th scope="col">Recovered</th><th scope="col">Failed</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/Vkn5712/ledger-reliability-lab/blob/HEAD/postmortems/2026-12-12-postgres-crash.md" rel="noopener" target="_blank">Database killed</a></th><td>40 s</td><td>5 s</td><td>1,302</td></tr>
+<tr><th scope="row"><a href="https://github.com/Vkn5712/ledger-reliability-lab/blob/HEAD/postmortems/2026-12-12-lock-contention.md" rel="noopener" target="_blank">Table locked</a></th><td>85 s</td><td>1 s</td><td>1,169</td></tr>
+<tr><th scope="row"><a href="https://github.com/Vkn5712/ledger-reliability-lab/blob/HEAD/postmortems/2026-12-12-missing-index.md" rel="noopener" target="_blank">Index dropped</a></th><td>146 s</td><td>At once</td><td>0</td></tr>
+</tbody>
+</table>
+<p class="cap">A simulation, 20 times faster than real life. The table shows the real CI run. Recovery is counted from the moment the fix is applied. Each drill links to its postmortem.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>This is the service that the terminal further down breaks. It runs against a 99.5% availability target with burn-rate alerts, dashboards, a runbook per alert and a postmortem per drill.</p>
+<ul>
+<li>The first table-lock drill failed 97% of requests and the right alert never fired. Metrics shared the API’s blocked threads, so monitoring went blind.</li>
+<li>Moving health checks and metrics to their own port fixed it. The next run paged at 85 seconds.</li>
+<li>On Kubernetes, CI checks rolling restarts, pod deletion and a database restart.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Java, PostgreSQL, Prometheus, Grafana, Docker, Kubernetes, k6</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/ledger-reliability-lab" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="cpp">Next: Embedded C/C++ Primitives</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="cpp" aria-labelledby="t-cpp">
+      <header>
+        <h3 id="t-cpp" tabindex="-1">Embedded C/C++ Primitives</h3>
         <p class="line">A memory pool, lock-free ring buffer, object pool and thread pool, written from scratch.</p>
         <p class="fig"><b>44.6x</b> faster than a mutex queue on ARM64</p>
-      </article>
-      <article class="tile w4" id="instrument" data-cat="testing">
-        <div class="vis" aria-hidden="true"><svg class="v-spec" viewBox="0 0 300 120" preserveAspectRatio="none"><path class="lim" d="M0 34H118V8H182V34H300"/><path class="tr" data-spec d=""/></svg></div>
-        <p class="kind">Test automation</p>
-        <h3><a href="https://github.com/Vkn5712/instrument-test-framework" data-case="instrument">Instrument Test Framework</a></h3>
-        <p class="line">Python automation that verifies a signal generator through a spectrum analyser.</p>
-        <p class="fig"><b>95%</b> coverage with 130 tests</p>
-      </article>
-      <article class="tile w4" id="shopify" data-cat="testing">
-        <div class="vis" aria-hidden="true"><div class="v-bugs"><i class="c"></i><i class="c"></i><i class="h"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="l"></i></div></div>
-        <p class="kind">QA</p>
-        <h3><a href="https://github.com/Vkn5712/shopify-store-qa" data-case="shopify">Shopify Store QA</a></h3>
-        <p class="line">Full QA for a Shopify storefront and an Android shopping app, from plan to bug report.</p>
-        <p class="fig"><b>8</b> defects reported, 2 of them crashes</p>
-      </article>
-      <article class="tile w4" id="ios" data-cat="testing">
-        <div class="vis" aria-hidden="true"><div class="v-ios"><i style="--h:48%"><b>13</b>Unit</i><i style="--h:19%"><b>5</b>Native UI</i><i style="--h:100%"><b>27</b>Appium</i></div></div>
-        <p class="kind">Mobile testing</p>
-        <h3><a href="https://github.com/Vkn5712/ios-appium-test-automation" data-case="ios">iOS Test Automation</a></h3>
-        <p class="line">A SwiftUI shopping app tested at three levels on iPhone and iPad simulators.</p>
-        <p class="fig"><b>45</b> tests on every push</p>
-      </article>
-      <article class="tile w4" id="run" data-cat="backend">
-        <div class="vis" aria-hidden="true"><img src="img/run-tracker.webp" width="1020" height="1060" loading="lazy" alt=""></div>
-        <p class="kind">Full stack</p>
-        <h3><a href="https://github.com/Vkn5712/run-tracker-serverless" data-case="run">Serverless Run Tracker</a></h3>
+      </header>
+      <div class="ex" data-ex="ring">
+<h4>Time to hand one item to another thread</h4>
+<div aria-label="Machine" class="seg" role="group">
+<button aria-pressed="true" data-machine="arm" type="button">ARM64 runner</button>
+<button aria-pressed="false" data-machine="x86" type="button">x86-64 runner</button>
+<button aria-pressed="false" data-machine="laptop" type="button">Windows laptop</button>
+</div>
+<div class="bars" data-bars=""></div>
+<p class="ex-out" data-out="" role="status"></p>
+<p class="cap">Median of 5 runs of 5 million items. Shorter is faster.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>The parts embedded and edge software leans on, joined in a sensor pipeline that allocates nothing while it runs and accounts for every sample, including the ones it drops under overload.</p>
+<ul>
+<li>Fixed-block C99 pool with no malloc after start-up. It catches double frees and foreign pointers.</li>
+<li>C++20 single-producer ring with acquire/release ordering, and an object pool safe from the ABA problem.</li>
+<li>26 tests pass on GCC, Clang and MSVC under ASan, UBSan and ThreadSanitizer.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> C99, C++20, CMake, GoogleTest, sanitizers, ARM64</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/cpp-embedded-primitives" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="run">Next: Serverless Run Tracker</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="run" aria-labelledby="t-run">
+      <header>
+        <h3 id="t-run" tabindex="-1">Serverless Run Tracker</h3>
         <p class="line">A React app and Node.js API on AWS Lambda and DynamoDB, all defined in code.</p>
         <p class="fig"><b>99</b> Jest tests across every layer</p>
-      </article>
+      </header>
+      <figure class="ex shot">
+<img alt="Run log app showing weekly distance bars, personal bests and a form that rejects a pace faster than 2:00 per kilometre" height="1060" loading="lazy" src="img/run-tracker.webp" width="1020"/>
+<figcaption class="cap">Running locally, turning down an impossible pace.</figcaption>
+</figure>
+      <div class="story">
+        <div class="text"><p>Log runs, see weekly distance, pace, personal bests and streaks. The domain tests were written before the code, and the git history shows it.</p>
+<ul>
+<li>Retried requests return the original run, and a stale edit gets a 409 so it can’t overwrite newer data.</li>
+<li>Reads and writes run in separate functions. A test fails if the read function ever gains write access.</li>
+<li>CI goes as far as building the AWS template. The stack has not been deployed to a live account.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> React, TypeScript, Node.js, AWS Lambda, DynamoDB, AWS CDK, Jest</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/run-tracker-serverless" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="ecom">Next: E-commerce Test Framework</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="ecom" aria-labelledby="t-ecom">
+      <header>
+        <h3 id="t-ecom" tabindex="-1">E-commerce Test Framework</h3>
+        <p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p>
+        <p class="fig"><b>78</b> tests, and 2 API defects found</p>
+      </header>
+      <div class="ex" data-ex="mutant">
+<h4>Do the tests catch a real bug?</h4>
+<div aria-label="Code under test" class="seg" role="group">
+<button aria-pressed="true" data-mut="off" type="button">Original code</button>
+<button aria-pressed="false" data-mut="on" type="button">Remove the row lock</button>
+</div>
+<div class="suites" data-suites=""></div>
+<p class="ex-out" data-out="" role="status"></p>
+<p class="cap">Each square is a test. The result of removing FOR UPDATE is recorded in the repo’s README.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>It starts from a test plan with ranked risks and traceability. The same tests run on a laptop, in GitHub Actions, on a Selenium Grid or on the TestMu AI cloud, chosen with one flag.</p>
+<ul>
+<li>Page objects, a driver per thread, JSON test data and explicit waits only.</li>
+<li>Tests that pass only on a retry are tagged flaky, so they can’t hide.</li>
+<li>Found a public API answering 500 to a bad token, and 201 to a cart with a product that doesn’t exist.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Java, Selenium, REST Assured, TestNG, Cucumber, SQL, Selenium Grid</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/ecommerce-test-automation-framework" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="playwright">Next: Playwright with AI Triage</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="playwright" aria-labelledby="t-playwright">
+      <header>
+        <h3 id="t-playwright" tabindex="-1">Playwright with AI Triage</h3>
+        <p class="line">End-to-end tests plus a reporter that works out why each one failed.</p>
+        <p class="fig"><b>4</b> verdicts, each with evidence</p>
+      </header>
+      <div class="ex" data-ex="triage">
+<h4>Pick a failed test to read its verdict</h4>
+<div aria-label="Failed tests" class="pick" data-pick="" role="group"></div>
+<div class="verdict" data-out="" role="status"></div>
+<p class="cap">From a real run of the known-issues suite with the rule-based triage.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>Every failure arrives with its screenshot, console errors and failed requests. The reporter asks Claude for a first verdict: product bug, test bug, environment or flaky. A person decides.</p>
+<ul>
+<li>Runs on Chromium, Firefox and WebKit, plus API tests for status codes and auth.</li>
+<li>Verdicts are validated against a schema. With no API key, a rule-based triage answers instead.</li>
+<li>Token budgets and retry limits mean a run with 200 failures can’t run up a 200-call bill.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> TypeScript, Playwright, Claude API, Zod, Langfuse, GitHub Actions</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/playwright-ai-test-triage" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="instrument">Next: Instrument Test Framework</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="instrument" aria-labelledby="t-instrument">
+      <header>
+        <h3 id="t-instrument" tabindex="-1">Instrument Test Framework</h3>
+        <p class="line">Python automation that verifies a signal generator through a spectrum analyser.</p>
+        <p class="fig"><b>95%</b> coverage with 130 tests</p>
+      </header>
+      <div class="ex" data-ex="fault">
+<h4>Would the plan notice a broken instrument?</h4>
+<div aria-label="Instrument state" class="seg" role="group">
+<button aria-pressed="true" data-fault="off" type="button">Healthy generator</button>
+<button aria-pressed="false" data-fault="on" type="button">Inject level drift</button>
+</div>
+<div class="cells eleven" data-cells=""></div>
+<p class="ex-out" data-out="" role="status"></p>
+<p class="cap">33 measurements in the plan. Fault counts are from the repo; which squares turn red is illustrative.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>A pytest plugin drives lab instruments over SCPI from a YAML test plan and writes a full test report per run. A built-in simulator stands in for the hardware.</p>
+<ul>
+<li>The quality gate fails a run with missing results, even when pytest itself passes.</li>
+<li>Three injected hardware faults are each caught by the right check, with no false alarms.</li>
+<li>A Robot Framework suite reuses the same drivers for people who prefer readable tables.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Python, pytest, PyVISA, SCPI, Robot Framework, GitHub Actions</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/instrument-test-framework" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="shopify">Next: Shopify Store QA</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="shopify" aria-labelledby="t-shopify">
+      <header>
+        <h3 id="t-shopify" tabindex="-1">Shopify Store QA</h3>
+        <p class="line">Full QA for a Shopify storefront and an Android shopping app, from plan to bug report.</p>
+        <p class="fig"><b>8</b> defects reported, 2 of them crashes</p>
+      </header>
+      <div class="ex">
+<h4>What the tests found</h4>
+<ul class="bugs">
+<li class="s4"><b>Critical</b> Opening a second product crashes the Android app</li>
+<li class="s4"><b>Critical</b> Opening any product after the sixth crashes it too</li>
+<li class="s3"><b>High</b> Screen readers never hear which size is selected</li>
+<li class="s2"><b>Medium</b> The phone menu button is announced as a symbol</li>
+<li class="s2"><b>Medium</b> A cart button has no name</li>
+<li class="s2"><b>Medium</b> The cart badge is wrong after pressing Back</li>
+<li class="s2"><b>Medium</b> Closing the app empties the cart</li>
+<li class="s1"><b>Low</b> The subtotal breaks its list for screen readers</li>
+</ul>
+<p class="cap">Each one is kept as a test that is expected to fail until the bug is fixed.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>A test plan and 42 test cases came first. They now run as nine CI jobs covering API, browsers and phones, accessibility, Android and performance.</p>
+<ul>
+<li>74 API assertions in Postman, and Playwright on five browser and phone profiles.</li>
+<li>Two Android crashes traced to their cause through logcat.</li>
+<li>Fixed a JMeter gate that had been passing silently because a pipe hid its exit code.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Postman, Newman, Playwright, axe-core, Appium, JMeter</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/shopify-store-qa" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="ios">Next: iOS Test Automation</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="ios" aria-labelledby="t-ios">
+      <header>
+        <h3 id="t-ios" tabindex="-1">iOS Test Automation</h3>
+        <p class="line">A SwiftUI shopping app tested at three levels on iPhone and iPad simulators.</p>
+        <p class="fig"><b>45</b> tests on every push</p>
+      </header>
+      <div class="ex">
+<h4>Tests by level</h4>
+<div class="bars">
+<div class="bar"><span>Unit, XCTest</span><i style="--v:.481"></i><b>13</b></div>
+<div class="bar"><span>Native UI, XCUITest</span><i style="--v:.185"></i><b>5</b></div>
+<div class="bar"><span>Black-box UI, Appium</span><i style="--v:1"></i><b>27</b></div>
+</div>
+<p class="cap">All three run on an iPhone simulator and an iPad simulator.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>Unit tests, native UI tests and black-box Appium tests all run in macOS CI. Flaky runs were fixed at the root until no retries were needed.</p>
+<ul>
+<li>Stable accessibility identifiers, one screen object per screen, and explicit waits only.</li>
+<li>One Appium session for the whole run, with a clean app before every test.</li>
+<li>CI asks Xcode which simulators it has, so an Xcode update doesn’t break the build.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Swift, XCTest, XCUITest, Appium with Java, TestNG, GitHub Actions</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/ios-appium-test-automation" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="rag">Next: Bengaluru Rental RAG Agent</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="case" id="rag" aria-labelledby="t-rag">
+      <header>
+        <h3 id="t-rag" tabindex="-1">Bengaluru Rental RAG Agent</h3>
+        <p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p>
+        <p class="fig"><b>31% to 83%</b> precision on unseen questions</p>
+      </header>
+      <div class="ex" data-ex="rag">
+<h4>Share of the top five results that fit the question</h4>
+<div aria-label="Question set" class="seg" role="group">
+<button aria-pressed="true" data-set="held" type="button">20 unseen questions</button>
+<button aria-pressed="false" data-set="dev" type="button">30 development questions</button>
+</div>
+<div class="bars" data-bars=""></div>
+<p class="ex-out" data-out="" role="status"></p>
+<p class="cap">Precision@5 from the evaluation script in the repo.</p>
+</div>
+      <div class="story">
+        <div class="text"><p>Hybrid search and a five-tool agent over 1,166 listings in 41 localities. Answers cite the listings they came from, and every cited id and rupee amount is checked against the data.</p>
+<ul>
+<li>Embeddings read ₹30,000 and ₹45,000 as near twins, so budgets and BHK became hard filters. That is where the gain came from.</li>
+<li>The agent’s SQL tool takes one read-only SELECT, with a two-second limit and its own restricted login.</li>
+<li>Agent answers are tested against a scripted model. Quality with a live model is not measured yet.</li>
+</ul></div>
+        <div class="facts">
+          
+          <p class="tech"><b>Built with</b> Python, FastAPI, PostgreSQL with pgvector, LangGraph, Langfuse, Docker</p>
+          <div class="row"><a class="btn" href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" target="_blank" rel="noopener">Read the code on GitHub</a><button type="button" class="btn ghost" data-next="splitbrain">Next: Splitbrain</button></div>
+        </div>
+      </div>
+    </article>
+    </div>
   </div>
-  <ul class="also">
-    <li><a href="https://github.com/Vkn5712/credit-risk-fraud-detection" target="_blank" rel="noopener">Credit Risk and Fraud Detection</a> XGBoost on 150,000 borrowers, AUC 0.868</li>
-    <li><a href="https://github.com/Vkn5712/bengaluru-renter-copilot" target="_blank" rel="noopener">Bengaluru Renter’s Copilot</a> the rent data and pricing model behind the RAG agent</li>
-    <li><a href="https://github.com/Vkn5712/linux-ops-toolkit" target="_blank" rel="noopener">Linux Ops Toolkit</a> four Bash tools, 41 tests, four distributions</li>
-  </ul>
+  <div class="also">
+    <h3>Smaller ones</h3>
+    <ul><li><a href="https://github.com/Vkn5712/credit-risk-fraud-detection" rel="noopener" target="_blank">Credit Risk and Fraud Detection</a> XGBoost on 150,000 borrowers, AUC 0.868</li>
+<li><a href="https://github.com/Vkn5712/bengaluru-renter-copilot" rel="noopener" target="_blank">Bengaluru Renter’s Copilot</a> the rent data and pricing model behind the RAG agent</li>
+<li><a href="https://github.com/Vkn5712/linux-ops-toolkit" rel="noopener" target="_blank">Linux Ops Toolkit</a> four Bash tools, 41 tests, four distributions</li></ul>
+  </div>
 </section>
 
-<section class="wrap block split" id="experience" aria-labelledby="exp-title">
-  <h2 id="exp-title">Where I’ve worked and studied.</h2>
+<section class="wrap block" id="experience" aria-labelledby="exp-title">
+  <h2 id="exp-title">Where I’ve worked and studied</h2>
   <ol class="timeline">
-    <li>
-      <p class="when">Jun 2026 to now</p>
-      <h3>Solution Engineer</h3>
-      <p class="org">TestMu AI (formerly LambdaTest), Noida</p>
-      <ul>
-        <li>Debug customers’ Selenium, Playwright and Appium suites in Java, Python and JavaScript, on a cloud platform with 10,000+ device, browser and OS combinations.</li>
-        <li>Trace failing and flaky tests to the product, the script, the configuration or the environment, using logs, network output and recordings.</li>
-        <li>Explain the root cause in writing and work with Engineering until the fix is verified.</li>
-      </ul>
-    </li>
-    <li>
-      <p class="when">Feb to Apr 2026</p>
-      <h3>Software Engineer Intern</h3>
-      <p class="org">Echelon Edge Pvt. Ltd.</p>
-      <ul>
-        <li>Built features in a team on a FastAPI, React and PostgreSQL application, across REST endpoints, database queries and UI.</li>
-        <li>Used SQL and Python to find performance gaps.</li>
-      </ul>
-    </li>
-    <li>
-      <p class="when">2022 to 2026</p>
-      <h3>B.Tech, Computer Science</h3>
-      <p class="org">Bennett University, Greater Noida</p>
-      <ul>
-        <li>GATE CSE qualified in 2025 and 2026. Qualified for Smart India Hackathon.</li>
-        <li>CBSE Class XII, 93.8%, Ryan International School, Delhi.</li>
-      </ul>
-    </li>
+    <li><p class="when">Jun 2026 to now</p><div><h3>Solution Engineer</h3><p class="org">TestMu AI (formerly LambdaTest), Noida</p><ul><li>Debug customers’ Selenium, Playwright and Appium suites in Java, Python and JavaScript, on a cloud platform with 10,000+ device, browser and OS combinations.</li>
+<li>Trace failing and flaky tests to the product, the script, the configuration or the environment, using logs, network output and recordings.</li>
+<li>Explain the root cause in writing and work with Engineering until the fix is verified.</li></ul></div></li>
+    <li><p class="when">Feb to Apr 2026</p><div><h3>Software Engineer Intern</h3><p class="org">Echelon Edge Pvt. Ltd.</p><ul><li>Built features in a team on a FastAPI, React and PostgreSQL application, across REST endpoints, database queries and UI.</li>
+<li>Used SQL and Python to find performance gaps.</li></ul></div></li>
+    <li><p class="when">2022 to 2026</p><div><h3>B.Tech, Computer Science</h3><p class="org">Bennett University, Greater Noida</p><ul><li>GATE CSE qualified in 2025 and 2026. Qualified for Smart India Hackathon.</li>
+<li>CBSE Class XII, 93.8%, Ryan International School, Delhi.</li></ul></div></li>
   </ol>
 </section>
 
 <section class="wrap block" id="how" aria-labelledby="how-title">
-  <div class="hunt">
+  <h2 id="how-title">Try two things I do</h2>
+  <div class="try">
     <div>
-      <h2 id="how-title">Find the commit that broke it.</h2>
-      <p class="sub">Sixteen commits went in and the build is red. Every commit before the bad one passes, and it fails from there on. Click a commit to test it.</p>
-      <p class="sub">This is how I debug at work: reproduce it, cut the search in half, prove the fix.</p>
+      <h3>Find the commit that broke the build</h3>
+      <p>Sixteen commits went in and the build is red. Every commit before the bad one passes, and it fails from there on. Pick a commit to test it.</p>
     </div>
     <div class="hunt-game">
       <div class="commits" data-commits role="group" aria-label="Commits, oldest first"></div>
-      <div class="hunt-ends" aria-hidden="true"><span>oldest</span><span>newest</span></div>
+      <div class="hunt-ends" aria-hidden="true"><span>Oldest</span><span>Newest</span></div>
       <p class="hunt-out" role="status" data-hunt-out>Pick any commit to start.</p>
       <div class="row">
-        <button type="button" class="btn ghost small" data-hunt-auto>Show me how you’d do it</button>
-        <button type="button" class="btn ghost small" data-hunt-new>New bug</button>
+        <button type="button" class="btn ghost" data-hunt-auto>Show me how you’d do it</button>
+        <button type="button" class="btn ghost" data-hunt-new>New bug</button>
+      </div>
+    </div>
+  </div>
+  <div class="try" id="drill">
+    <div>
+      <h3>Bring a payments service back up</h3>
+      <p>Each bar is live traffic to a simulated copy of my Ledger Reliability Lab. Break it, wait for the alert, apply the fix, and see if you beat my scripted run. The terminal also opens projects and downloads my résumé.</p>
+    </div>
+    <div class="term" data-term>
+      <canvas class="stream" data-stream aria-hidden="true"></canvas>
+      <p class="term-bar" data-term-title>Healthy, 20 requests a second</p>
+      <div class="term-out" data-out role="log" aria-label="Terminal output" tabindex="0"></div>
+      <form class="term-in" data-term-form>
+        <label for="cmd">$</label>
+        <input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command, for example help" placeholder="Type help, or pick one below">
+      </form>
+      <div class="chips" data-chips>
+        <button type="button" data-cmd="break db">break db</button>
+        <button type="button" data-cmd="projects">projects</button>
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="help">help</button>
       </div>
     </div>
   </div>
 </section>
 
 <section class="wrap block" id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills, with receipts.</h2>
-  <p class="sub">Pick a skill to see where I’ve used it.</p>
+  <h2 id="skills-title">Skills, and where I used them</h2>
   <div class="map" data-map>
-    <svg class="wires" data-wires aria-hidden="true"></svg>
     <div class="groups" data-skills>
-      <div><h3>Languages</h3><p>
-        <button type="button" data-p="card ledger hub ecom ios testmu">Java</button>
-        <button type="button" data-p="rag instrument testmu echelon">Python</button>
-        <button type="button" data-p="cpp">C and C++</button>
-        <button type="button" data-p="splitbrain run playwright shopify">TypeScript</button>
-        <button type="button" data-p="card ledger hub ecom rag echelon">SQL</button>
-        <button type="button" data-p="ios">Swift</button>
-        <button type="button" data-p="ledger">Bash</button>
-      </p></div>
-      <div><h3>Backend and web</h3><p>
-        <button type="button" data-p="card hub">Spring Boot</button>
-        <button type="button" data-p="card">Spring Security and OAuth2</button>
-        <button type="button" data-p="hub">Jakarta EE</button>
-        <button type="button" data-p="hub">JMS and message brokers</button>
-        <button type="button" data-p="rag echelon">FastAPI</button>
-        <button type="button" data-p="card ledger hub rag ecom echelon">PostgreSQL</button>
-        <button type="button" data-p="card">SQL Server</button>
-        <button type="button" data-p="card">Redis</button>
-        <button type="button" data-p="run echelon">React</button>
-        <button type="button" data-p="splitbrain run">Node.js</button>
-        <button type="button" data-p="splitbrain">Raft and consensus</button>
-        <button type="button" data-p="run">AWS Lambda and CDK</button>
-      </p></div>
-      <div><h3>Testing</h3><p>
-        <button type="button" data-p="ecom testmu">Selenium</button>
-        <button type="button" data-p="playwright shopify card testmu">Playwright</button>
-        <button type="button" data-p="ios shopify testmu">Appium</button>
-        <button type="button" data-p="ecom">REST Assured</button>
-        <button type="button" data-p="ecom">Cucumber</button>
-        <button type="button" data-p="ecom ios shopify">TestNG</button>
-        <button type="button" data-p="card hub">JUnit 5</button>
-        <button type="button" data-p="instrument rag">pytest</button>
-        <button type="button" data-p="instrument">Robot Framework</button>
-        <button type="button" data-p="ios">XCUITest</button>
-        <button type="button" data-p="shopify">Postman</button>
-        <button type="button" data-p="shopify">JMeter</button>
-        <button type="button" data-p="cpp">GoogleTest</button>
-        <button type="button" data-p="splitbrain">Fuzzing and simulation</button>
-      </p></div>
-      <div><h3>Running it</h3><p>
-        <button type="button" data-p="card ledger hub ecom rag">Docker</button>
-        <button type="button" data-p="ledger">Kubernetes</button>
-        <button type="button" data-p="splitbrain card cpp run rag ledger hub ecom instrument playwright shopify ios">GitHub Actions</button>
-        <button type="button" data-p="ledger hub">Prometheus and Grafana</button>
-        <button type="button" data-p="ecom">Selenium Grid</button>
-      </p></div>
-      <div><h3>AI</h3><p>
-        <button type="button" data-p="playwright rag">Claude API</button>
-        <button type="button" data-p="rag">LangGraph</button>
-        <button type="button" data-p="rag">pgvector</button>
-        <button type="button" data-p="playwright rag">Langfuse</button>
-      </p></div>
+      <div><h3>Languages</h3><p><button data-p="card ledger hub ecom ios testmu" type="button">Java</button>
+<button data-p="rag instrument testmu echelon" type="button">Python</button>
+<button data-p="cpp" type="button">C and C++</button>
+<button data-p="splitbrain run playwright shopify" type="button">TypeScript</button>
+<button data-p="card ledger hub ecom rag echelon" type="button">SQL</button>
+<button data-p="ios" type="button">Swift</button>
+<button data-p="ledger" type="button">Bash</button></p></div>
+      <div><h3>Backend and web</h3><p><button data-p="card hub" type="button">Spring Boot</button>
+<button data-p="card" type="button">Spring Security and OAuth2</button>
+<button data-p="hub" type="button">Jakarta EE</button>
+<button data-p="hub" type="button">JMS and message brokers</button>
+<button data-p="rag echelon" type="button">FastAPI</button>
+<button data-p="card ledger hub rag ecom echelon" type="button">PostgreSQL</button>
+<button data-p="card" type="button">SQL Server</button>
+<button data-p="card" type="button">Redis</button>
+<button data-p="run echelon" type="button">React</button>
+<button data-p="splitbrain run" type="button">Node.js</button>
+<button data-p="splitbrain" type="button">Raft and consensus</button>
+<button data-p="run" type="button">AWS Lambda and CDK</button></p></div>
+      <div><h3>Testing</h3><p><button data-p="ecom testmu" type="button">Selenium</button>
+<button data-p="playwright shopify card testmu" type="button">Playwright</button>
+<button data-p="ios shopify testmu" type="button">Appium</button>
+<button data-p="ecom" type="button">REST Assured</button>
+<button data-p="ecom" type="button">Cucumber</button>
+<button data-p="ecom ios shopify" type="button">TestNG</button>
+<button data-p="card hub" type="button">JUnit 5</button>
+<button data-p="instrument rag" type="button">pytest</button>
+<button data-p="instrument" type="button">Robot Framework</button>
+<button data-p="ios" type="button">XCUITest</button>
+<button data-p="shopify" type="button">Postman</button>
+<button data-p="shopify" type="button">JMeter</button>
+<button data-p="cpp" type="button">GoogleTest</button>
+<button data-p="splitbrain" type="button">Fuzzing and simulation</button></p></div>
+      <div><h3>Running it</h3><p><button data-p="card ledger hub ecom rag" type="button">Docker</button>
+<button data-p="ledger" type="button">Kubernetes</button>
+<button data-p="splitbrain card cpp run rag ledger hub ecom instrument playwright shopify ios" type="button">GitHub Actions</button>
+<button data-p="ledger hub" type="button">Prometheus and Grafana</button>
+<button data-p="ecom" type="button">Selenium Grid</button></p></div>
+      <div><h3>AI</h3><p><button data-p="playwright rag" type="button">Claude API</button>
+<button data-p="rag" type="button">LangGraph</button>
+<button data-p="rag" type="button">pgvector</button>
+<button data-p="playwright rag" type="button">Langfuse</button></p></div>
     </div>
     <div class="targets">
-      <ul>
-          <li><a href="#splitbrain" data-case="splitbrain" data-node="splitbrain">Splitbrain</a></li>
-          <li><a href="#ledger" data-case="ledger" data-node="ledger">Ledger Reliability Lab</a></li>
-          <li><a href="#hub" data-case="hub" data-node="hub">PLM to ERP Integration Hub</a></li>
-          <li><a href="#card" data-case="card" data-node="card">Card Rewards API</a></li>
-          <li><a href="#rag" data-case="rag" data-node="rag">Bengaluru Rental RAG Agent</a></li>
-          <li><a href="#ecom" data-case="ecom" data-node="ecom">E-commerce Test Framework</a></li>
-          <li><a href="#playwright" data-case="playwright" data-node="playwright">Playwright with AI Triage</a></li>
-          <li><a href="#cpp" data-case="cpp" data-node="cpp">Embedded C/C++ Primitives</a></li>
-          <li><a href="#instrument" data-case="instrument" data-node="instrument">Instrument Test Framework</a></li>
-          <li><a href="#shopify" data-case="shopify" data-node="shopify">Shopify Store QA</a></li>
-          <li><a href="#ios" data-case="ios" data-node="ios">iOS Test Automation</a></li>
-          <li><a href="#run" data-case="run" data-node="run">Serverless Run Tracker</a></li>
-          <li><a href="#experience" data-node="testmu">TestMu AI, at work</a></li>
-          <li><a href="#experience" data-node="echelon">Echelon Edge, internship</a></li>
-      </ul>
-      <p class="map-out" role="status" data-map-out></p>
+      <p class="map-out" role="status" data-map-out>Pick a skill to see where I’ve used it.</p>
+      <ul><li><a href="#splitbrain" data-case="splitbrain" data-node="splitbrain">Splitbrain</a></li><li><a href="#hub" data-case="hub" data-node="hub">PLM to ERP Integration Hub</a></li><li><a href="#card" data-case="card" data-node="card">Card Rewards API</a></li><li><a href="#ledger" data-case="ledger" data-node="ledger">Ledger Reliability Lab</a></li><li><a href="#cpp" data-case="cpp" data-node="cpp">Embedded C/C++ Primitives</a></li><li><a href="#run" data-case="run" data-node="run">Serverless Run Tracker</a></li><li><a href="#ecom" data-case="ecom" data-node="ecom">E-commerce Test Framework</a></li><li><a href="#playwright" data-case="playwright" data-node="playwright">Playwright with AI Triage</a></li><li><a href="#instrument" data-case="instrument" data-node="instrument">Instrument Test Framework</a></li><li><a href="#shopify" data-case="shopify" data-node="shopify">Shopify Store QA</a></li><li><a href="#ios" data-case="ios" data-node="ios">iOS Test Automation</a></li><li><a href="#rag" data-case="rag" data-node="rag">Bengaluru Rental RAG Agent</a></li><li><a href="#experience" data-node="testmu">TestMu AI, at work</a></li><li><a href="#experience" data-node="echelon">Echelon Edge, internship</a></li></ul>
     </div>
   </div>
 </section>
 
-<section class="wrap block cv" id="resume" aria-labelledby="resume-title">
+<section class="wrap block contact" id="contact" aria-labelledby="contact-title">
   <div>
-    <h2 id="resume-title">All of it on one page.</h2>
-    <p class="sub">Backend services, distributed systems, C++, AI and test automation, with a link to the code for every project.</p>
-    <div class="row">
-      <a class="btn" href="Vishnu_K_Nair_Resume.pdf" download>Download résumé</a>
-      <a class="btn ghost" href="Vishnu_K_Nair_Resume.pdf" target="_blank" rel="noopener">Read it in the browser</a>
-    </div>
-  </div>
-  <a class="paper" href="Vishnu_K_Nair_Resume.pdf" target="_blank" rel="noopener" aria-label="Read the résumé in the browser"><img src="img/resume.webp" width="1020" height="1320" loading="lazy" alt=""></a>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
     <h2 id="contact-title">Hiring for a team that ships and tests?</h2>
-    <p class="sub">I’m open to full-time SDE, SDET and automation roles. Email is the fastest way to reach me.</p>
     <p class="mail"><a href="mailto:vknair2003@gmail.com">vknair2003@gmail.com</a></p>
+    <p class="sub">I’m open to full-time SDE, SDET and automation roles. Email is the fastest way to reach me.</p>
     <div class="row">
       <button type="button" class="btn" data-copy>Copy email</button>
-      <a class="btn ghost" href="https://www.linkedin.com/in/vishnuknair2003/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/Vkn5712" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://leetcode.com/u/CODE_VR" target="_blank" rel="noopener">LeetCode</a>
+      <a class="btn ghost" href="Vishnu_K_Nair_Resume.pdf" download>Download résumé</a>
     </div>
-    <p class="fine">© 2026 Vishnu K Nair. Hand-written HTML, CSS, JavaScript and WebGL. No framework.</p>
+    <p class="links"><a href="https://www.linkedin.com/in/vishnuknair2003/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/Vkn5712" target="_blank" rel="noopener">GitHub</a> <a href="https://leetcode.com/u/CODE_VR" target="_blank" rel="noopener">LeetCode</a></p>
   </div>
+  <a class="paper" id="resume" href="Vishnu_K_Nair_Resume.pdf" target="_blank" rel="noopener"><img src="img/resume.webp" width="1020" height="1320" loading="lazy" alt=""><span>Read my one-page résumé</span></a>
 </section>
 </main>
 
-<dialog class="case" id="case-splitbrain" aria-labelledby="t-splitbrain">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Distributed systems</p><h2 id="t-splitbrain">Splitbrain</h2><p class="line">A replicated database built on Raft from scratch. Kill its servers, cut its network and see if you can make it lose data.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="sim" data-sim>
-        <a href="https://vkn5712.github.io/splitbrain/" target="_blank" rel="noopener"><img src="img/splitbrain.webp" width="1200" height="630" loading="lazy" alt="Splitbrain running five servers, with the network cut in two and server 5 elected leader. Opens the full page."></a>
-      </div>
-      <div class="body">
-        <div class="text">
-          <p>Five servers keep the same data, and a write that was confirmed must survive crashes and network splits. Raft is the method behind etcd, the store inside Kubernetes.</p>
-          <ul>
-            <li>The same code runs as real server processes, in a simulator that replays any run exactly, and in the demo above.</li>
-            <li>Every answer is checked against what one perfect machine would have said.</li>
-            <li>After the leader is killed, writes work again in 0.7 seconds, the median of eight tries. Three servers sharing a laptop take 2,536 writes a second.</li>
-            <li>CI runs 49 tests, then 10,000 random disasters it has never tried before.</li>
-            <li>It’s a learning project. It has only run on single machines, the set of servers is fixed, and there is no login or encryption.</li>
-          </ul>
-          <p class="tech">TypeScript, Node.js 24, Raft, fuzzing, linearizability checking, Web Workers, Playwright</p>
-          <a class="more" href="https://github.com/Vkn5712/splitbrain" target="_blank" rel="noopener">Splitbrain on GitHub</a>
-        </div>
-        <div class="ex">
-          <h3>Do the tests notice a missing rule?</h3>
-          <table class="rules">
-            <thead><tr><th scope="col">Rule switched off</th><th scope="col">What goes wrong</th><th scope="col">Runs to find it</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Wait for a majority</th><td>A confirmed write is lost in a network split</td><td>23</td></tr>
-              <tr><th scope="row">Save before answering</th><td>A server forgets what it confirmed</td><td>12</td></tr>
-              <tr><th scope="row">Remember your vote</th><td>Two leaders in one term</td><td>109</td></tr>
-              <tr><th scope="row">Refuse a leader who is behind</th><td>The new leader erases confirmed writes</td><td>3</td></tr>
-              <tr><th scope="row">Only count your own entries</th><td>A “safe” entry is overwritten</td><td>276</td></tr>
-              <tr><th scope="row">Only erase what conflicts</th><td>A late message erases confirmed entries</td><td>1</td></tr>
-              <tr><th scope="row">Check before you answer a read</th><td>An old leader answers from old data</td><td>342</td></tr>
-              <tr><th scope="row">Recognise a retry</th><td>One command runs twice</td><td>2</td></tr>
-            </tbody>
-          </table>
-          <p class="cap">Median of nine searches. Two of these slipped past the first version of the fuzzer, which is why each rule can be switched off. Try it above under “Switch off a safety rule”.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="ledger">Next: Ledger Reliability Lab</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-ledger" aria-labelledby="t-ledger">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Backend and SRE</p><h2 id="t-ledger">Ledger Reliability Lab</h2><p class="line">A payments API that CI breaks on purpose, to prove the alerts and the runbook work.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>This is the service the terminal at the top breaks. It runs against a 99.5% availability target with burn-rate alerts, dashboards, a runbook per alert and a postmortem per drill.</p>
-          <ul>
-            <li>The first table-lock drill failed 97% of requests and the right alert never fired. Metrics shared the API’s blocked threads, so monitoring went blind.</li>
-            <li>Moving health checks and metrics to their own port fixed it. The next run paged at 85 seconds.</li>
-            <li>On Kubernetes, CI checks rolling restarts, pod deletion and a database restart.</li>
-          </ul>
-          <p class="tech">Java, PostgreSQL, Prometheus, Grafana, Docker, Kubernetes, k6</p>
-          <a class="more" href="https://github.com/Vkn5712/ledger-reliability-lab" target="_blank" rel="noopener">Reliability Lab on GitHub</a>
-        </div>
-        <div class="ex" data-ex="drill">
-          <h3>Break it yourself</h3>
-          <canvas class="stream" data-stream aria-hidden="true"></canvas>
-          <p class="ex-out" role="status" data-drill-status>Healthy. 20 requests a second, none failing.</p>
-          <div class="row">
-            <button type="button" class="btn ghost small" data-break="db">Kill the database</button>
-            <button type="button" class="btn ghost small" data-break="lock">Lock a table</button>
-            <button type="button" class="btn ghost small" data-break="index">Drop an index</button>
-            <button type="button" class="btn small" data-fix hidden disabled>Waiting for the alert</button>
-          </div>
-          <table>
-            <thead><tr><th scope="col">Drill</th><th scope="col">Detected</th><th scope="col">Recovered</th><th scope="col">Failed</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://github.com/Vkn5712/ledger-reliability-lab/blob/HEAD/postmortems/2026-12-12-postgres-crash.md" target="_blank" rel="noopener">Database killed</a></th><td>40 s</td><td>5 s</td><td>1,302</td></tr>
-              <tr><th scope="row"><a href="https://github.com/Vkn5712/ledger-reliability-lab/blob/HEAD/postmortems/2026-12-12-lock-contention.md" target="_blank" rel="noopener">Table locked</a></th><td>85 s</td><td>1 s</td><td>1,169</td></tr>
-              <tr><th scope="row"><a href="https://github.com/Vkn5712/ledger-reliability-lab/blob/HEAD/postmortems/2026-12-12-missing-index.md" target="_blank" rel="noopener">Index dropped</a></th><td>146 s</td><td>At once</td><td>0</td></tr>
-            </tbody>
-          </table>
-          <p class="cap">A simulation, 20 times faster than real life. The table shows the real CI run. Recovery is counted from the moment the fix is applied. Each drill links to its postmortem.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="hub">Next: PLM to ERP Integration Hub</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-hub" aria-labelledby="t-hub">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Backend and integration</p><h2 id="t-hub">PLM to ERP Integration Hub</h2><p class="line">Moves engineering changes between two systems over JMS, and gets every one there through crashes.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>A released change arrives whole, takes effect once, and is never replaced by an older one. If it can’t arrive, someone is told why and can fix and replay it.</p>
-          <ul>
-            <li>Two Spring Boot services send through transactional outboxes. The ERP side is Jakarta EE on WildFly and commits its database and the broker together.</li>
-            <li>CI runs 35 unit and integration tests, then 20 end-to-end scenarios that include killing services mid-commit.</li>
-            <li>A <a href="https://github.com/Vkn5712/plm-erp-integration-hub/blob/HEAD/docs/RCA-latency.md" target="_blank" rel="noopener">root-cause write-up</a> follows a four-second delay down to disk syncs, including the first fix that didn’t help.</li>
-            <li>NiFi loads supplier files and Node-RED sends the alerts. The PLM and ERP are small stand-ins, so it has not been connected to a product like SAP.</li>
-          </ul>
-          <p class="tech">Java 21, Spring Boot, Jakarta EE, Apache Artemis (JMS), PostgreSQL, NiFi, Node-RED, Prometheus, Docker</p>
-          <a class="more" href="https://github.com/Vkn5712/plm-erp-integration-hub" target="_blank" rel="noopener">Integration Hub on GitHub</a>
-        </div>
-        <div class="ex" data-ex="hub">
-          <h3>Kill a service while 24 changes are moving</h3>
-          <div class="route" data-route aria-hidden="true"><span data-n="plm">PLM</span><i></i><span data-n="broker">Broker</span><i></i><span data-n="hub">Hub</span><i></i><span data-n="erp">ERP</span></div>
-          <div class="cells twelve" data-cells aria-hidden="true"></div>
-          <p class="ex-out" role="status" data-out></p>
-          <div class="row">
-            <button type="button" class="btn ghost small" data-kill="broker">Kill the broker</button>
-            <button type="button" class="btn ghost small" data-kill="hub">Kill the hub</button>
-            <button type="button" class="btn ghost small" data-kill="erp">Kill the ERP</button>
-          </div>
-          <p class="cap">A simulation. The real test kills all three, once each, while 120 changes are moving: 120 of 120 applied, with no differences between the two systems.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="card">Next: Card Rewards API</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-card" aria-labelledby="t-card">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Backend</p><h2 id="t-card">Card Rewards API</h2><p class="line">A credit card system in three services: the API, an OAuth2 login server and a customer website.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>Each purchase is one database transaction behind a row lock and an idempotency key, so a retried request never charges twice and parallel purchases never pass the credit limit.</p>
-          <ul>
-            <li>Login uses OAuth2 with PKCE. On every request the API checks the app, the person’s role and whether it’s their card.</li>
-            <li>Redis shares rate limits between instances and caches monthly totals. Purchases still go through when it’s stopped.</li>
-            <li>A direct copy of the PostgreSQL design failed all six database checks on SQL Server, so each has its own schema and passes the same tests.</li>
-            <li>Browser tests caught a logout bug that only appeared after about four minutes.</li>
-            <li>The login server is for demonstration, all data is made up, and nothing has been deployed.</li>
-          </ul>
-          <p class="tech">Java 21, Spring Boot, Spring Security, OAuth2, PostgreSQL, SQL Server, Redis, JSP, jQuery, Testcontainers, Playwright, Docker</p>
-          <a class="more" href="https://github.com/Vkn5712/card-rewards-api" target="_blank" rel="noopener">Card Rewards API on GitHub</a>
-          <figure class="shot"><img src="img/card-portal.webp" width="1100" height="960" loading="lazy" alt="The customer website: available credit, spending by category, redeeming points, and approved and declined transactions"><figcaption class="cap">The customer website, with made-up data.</figcaption></figure>
-        </div>
-        <div class="stack">
-        <div class="ex" data-ex="access">
-          <h3>Who is asking?</h3>
-          <div class="seg" role="group" aria-label="Caller">
-            <button type="button" data-who="0" aria-pressed="true">Cardholder</button>
-            <button type="button" data-who="1" aria-pressed="false">Bank staff</button>
-            <button type="button" data-who="2" aria-pressed="false">Payment gateway</button>
-          </div>
-          <ul class="access" data-rows></ul>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">The real rules. A test checks every endpoint for each caller, and for nobody at all.</p>
-        </div>
-        <div class="ex" data-ex="lock">
-          <h3>Ten ₹1,000 purchases hit a ₹3,000 limit at once</h3>
-          <div class="seg" role="group" aria-label="Row lock">
-            <button type="button" data-lock="on" aria-pressed="true">Row lock on</button>
-            <button type="button" data-lock="off" aria-pressed="false">Row lock off</button>
-          </div>
-          <div class="cells ten" data-cells></div>
-          <p class="ex-out" role="status" data-out></p>
-          <button type="button" class="btn ghost small" data-run>Send the purchases again</button>
-          <p class="cap">Simulated here. With the lock on, a test in the repo fires the same ten and checks that exactly three pass.</p>
-        </div>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="rag">Next: Bengaluru Rental RAG Agent</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-rag" aria-labelledby="t-rag">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">AI</p><h2 id="t-rag">Bengaluru Rental RAG Agent</h2><p class="line">Ask for “a 2BHK near a metro under ₹30k” and get real listings back.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>Hybrid search and a five-tool agent over 1,166 listings in 41 localities. Answers cite the listings they came from, and every cited id and rupee amount is checked against the data.</p>
-          <ul>
-            <li>Embeddings read ₹30,000 and ₹45,000 as near twins, so budgets and BHK became hard filters. That is where the gain came from.</li>
-            <li>The agent’s SQL tool takes one read-only SELECT, with a two-second limit and its own restricted login.</li>
-            <li>Agent answers are tested against a scripted model. Quality with a live model is not measured yet.</li>
-          </ul>
-          <p class="tech">Python, FastAPI, PostgreSQL with pgvector, LangGraph, Langfuse, Docker</p>
-          <a class="more" href="https://github.com/Vkn5712/bengaluru-rental-rag-agent" target="_blank" rel="noopener">Rental RAG Agent on GitHub</a>
-        </div>
-        <div class="ex" data-ex="rag">
-          <h3>Share of the top five results that fit the question</h3>
-          <div class="seg" role="group" aria-label="Question set">
-            <button type="button" data-set="held" aria-pressed="true">20 unseen questions</button>
-            <button type="button" data-set="dev" aria-pressed="false">30 development questions</button>
-          </div>
-          <div class="bars" data-bars></div>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">Precision@5 from the evaluation script in the repo.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="ecom">Next: E-commerce Test Framework</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-ecom" aria-labelledby="t-ecom">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Test automation</p><h2 id="t-ecom">E-commerce Test Framework</h2><p class="line">One Java framework for UI, API, BDD and database tests, run in parallel.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>It starts from a test plan with ranked risks and traceability. The same tests run on a laptop, in GitHub Actions, on a Selenium Grid or on the TestMu AI cloud, chosen with one flag.</p>
-          <ul>
-            <li>Page objects, a driver per thread, JSON test data and explicit waits only.</li>
-            <li>Tests that pass only on a retry are tagged flaky, so they can’t hide.</li>
-            <li>Found a public API answering 500 to a bad token, and 201 to a cart with a product that doesn’t exist.</li>
-          </ul>
-          <p class="tech">Java, Selenium, REST Assured, TestNG, Cucumber, SQL, Selenium Grid</p>
-          <a class="more" href="https://github.com/Vkn5712/ecommerce-test-automation-framework" target="_blank" rel="noopener">Test Framework on GitHub</a>
-        </div>
-        <div class="ex" data-ex="mutant">
-          <h3>Do the tests catch a real bug?</h3>
-          <div class="seg" role="group" aria-label="Code under test">
-            <button type="button" data-mut="off" aria-pressed="true">Original code</button>
-            <button type="button" data-mut="on" aria-pressed="false">Remove the row lock</button>
-          </div>
-          <div class="suites" data-suites></div>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">Each square is a test. The result of removing FOR UPDATE is recorded in the repo’s README.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="playwright">Next: Playwright with AI Triage</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-playwright" aria-labelledby="t-playwright">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Testing and AI</p><h2 id="t-playwright">Playwright with AI Triage</h2><p class="line">End-to-end tests plus a reporter that works out why each one failed.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>Every failure arrives with its screenshot, console errors and failed requests. The reporter asks Claude for a first verdict: product bug, test bug, environment or flaky. A person decides.</p>
-          <ul>
-            <li>Runs on Chromium, Firefox and WebKit, plus API tests for status codes and auth.</li>
-            <li>Verdicts are validated against a schema. With no API key, a rule-based triage answers instead.</li>
-            <li>Token budgets and retry limits mean a run with 200 failures can’t run up a 200-call bill.</li>
-          </ul>
-          <p class="tech">TypeScript, Playwright, Claude API, Zod, Langfuse, GitHub Actions</p>
-          <a class="more" href="https://github.com/Vkn5712/playwright-ai-test-triage" target="_blank" rel="noopener">Playwright Triage on GitHub</a>
-        </div>
-        <div class="ex" data-ex="triage">
-          <h3>Pick a failed test to read its verdict</h3>
-          <div class="pick" role="group" aria-label="Failed tests" data-pick></div>
-          <div class="verdict" role="status" data-out></div>
-          <p class="cap">From a real run of the known-issues suite with the rule-based triage.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="cpp">Next: Embedded C/C++ Primitives</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-cpp" aria-labelledby="t-cpp">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Systems</p><h2 id="t-cpp">Embedded C/C++ Primitives</h2><p class="line">A memory pool, lock-free ring buffer, object pool and thread pool, written from scratch.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>The parts embedded and edge software leans on, joined in a sensor pipeline that allocates nothing while it runs and accounts for every sample, including the ones it drops under overload.</p>
-          <ul>
-            <li>Fixed-block C99 pool with no malloc after start-up. It catches double frees and foreign pointers.</li>
-            <li>C++20 single-producer ring with acquire/release ordering, and an object pool safe from the ABA problem.</li>
-            <li>26 tests pass on GCC, Clang and MSVC under ASan, UBSan and ThreadSanitizer.</li>
-          </ul>
-          <p class="tech">C99, C++20, CMake, GoogleTest, sanitizers, ARM64</p>
-          <a class="more" href="https://github.com/Vkn5712/cpp-embedded-primitives" target="_blank" rel="noopener">C/C++ Primitives on GitHub</a>
-        </div>
-        <div class="ex" data-ex="ring">
-          <h3>Time to hand one item to another thread</h3>
-          <div class="seg" role="group" aria-label="Machine">
-            <button type="button" data-machine="arm" aria-pressed="true">ARM64 runner</button>
-            <button type="button" data-machine="x86" aria-pressed="false">x86-64 runner</button>
-            <button type="button" data-machine="laptop" aria-pressed="false">Windows laptop</button>
-          </div>
-          <div class="bars" data-bars></div>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">Median of 5 runs of 5 million items. Shorter is faster.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="instrument">Next: Instrument Test Framework</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-instrument" aria-labelledby="t-instrument">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Test automation</p><h2 id="t-instrument">Instrument Test Framework</h2><p class="line">Python automation that verifies a signal generator through a spectrum analyser.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>A pytest plugin drives lab instruments over SCPI from a YAML test plan and writes a full test report per run. A built-in simulator stands in for the hardware.</p>
-          <ul>
-            <li>The quality gate fails a run with missing results, even when pytest itself passes.</li>
-            <li>Three injected hardware faults are each caught by the right check, with no false alarms.</li>
-            <li>A Robot Framework suite reuses the same drivers for people who prefer readable tables.</li>
-          </ul>
-          <p class="tech">Python, pytest, PyVISA, SCPI, Robot Framework, GitHub Actions</p>
-          <a class="more" href="https://github.com/Vkn5712/instrument-test-framework" target="_blank" rel="noopener">Instrument Framework on GitHub</a>
-        </div>
-        <div class="ex" data-ex="fault">
-          <h3>Would the plan notice a broken instrument?</h3>
-          <div class="seg" role="group" aria-label="Instrument state">
-            <button type="button" data-fault="off" aria-pressed="true">Healthy generator</button>
-            <button type="button" data-fault="on" aria-pressed="false">Inject level drift</button>
-          </div>
-          <div class="cells eleven" data-cells></div>
-          <p class="ex-out" role="status" data-out></p>
-          <p class="cap">33 measurements in the plan. Fault counts are from the repo; which squares turn red is illustrative.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="shopify">Next: Shopify Store QA</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-shopify" aria-labelledby="t-shopify">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">QA</p><h2 id="t-shopify">Shopify Store QA</h2><p class="line">Full QA for a Shopify storefront and an Android shopping app, from plan to bug report.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>A test plan and 42 test cases came first. They now run as nine CI jobs covering API, browsers and phones, accessibility, Android and performance.</p>
-          <ul>
-            <li>74 API assertions in Postman, and Playwright on five browser and phone profiles.</li>
-            <li>Two Android crashes traced to their cause through logcat.</li>
-            <li>Fixed a JMeter gate that had been passing silently because a pipe hid its exit code.</li>
-          </ul>
-          <p class="tech">Postman, Newman, Playwright, axe-core, Appium, JMeter</p>
-          <a class="more" href="https://github.com/Vkn5712/shopify-store-qa" target="_blank" rel="noopener">Shopify Store QA on GitHub</a>
-        </div>
-        <div class="ex">
-          <h3>What the tests found</h3>
-          <ul class="bugs">
-            <li class="s4"><b>Critical</b> Opening a second product crashes the Android app</li>
-            <li class="s4"><b>Critical</b> Opening any product after the sixth crashes it too</li>
-            <li class="s3"><b>High</b> Screen readers never hear which size is selected</li>
-            <li class="s2"><b>Medium</b> The phone menu button is announced as a symbol</li>
-            <li class="s2"><b>Medium</b> A cart button has no name</li>
-            <li class="s2"><b>Medium</b> The cart badge is wrong after pressing Back</li>
-            <li class="s2"><b>Medium</b> Closing the app empties the cart</li>
-            <li class="s1"><b>Low</b> The subtotal breaks its list for screen readers</li>
-          </ul>
-          <p class="cap">Each one is kept as a test that is expected to fail until the bug is fixed.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="ios">Next: iOS Test Automation</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-ios" aria-labelledby="t-ios">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Mobile testing</p><h2 id="t-ios">iOS Test Automation</h2><p class="line">A SwiftUI shopping app tested at three levels on iPhone and iPad simulators.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>Unit tests, native UI tests and black-box Appium tests all run in macOS CI. Flaky runs were fixed at the root until no retries were needed.</p>
-          <ul>
-            <li>Stable accessibility identifiers, one screen object per screen, and explicit waits only.</li>
-            <li>One Appium session for the whole run, with a clean app before every test.</li>
-            <li>CI asks Xcode which simulators it has, so an Xcode update doesn’t break the build.</li>
-          </ul>
-          <p class="tech">Swift, XCTest, XCUITest, Appium with Java, TestNG, GitHub Actions</p>
-          <a class="more" href="https://github.com/Vkn5712/ios-appium-test-automation" target="_blank" rel="noopener">iOS Test Automation on GitHub</a>
-        </div>
-        <div class="ex">
-          <h3>Tests by level</h3>
-          <div class="bars">
-            <div class="bar"><span>Unit, XCTest</span><i style="--v:.481"></i><b>13</b></div>
-            <div class="bar"><span>Native UI, XCUITest</span><i style="--v:.185"></i><b>5</b></div>
-            <div class="bar"><span>Black-box UI, Appium</span><i style="--v:1"></i><b>27</b></div>
-          </div>
-          <p class="cap">All three run on an iPhone simulator and an iPad simulator.</p>
-        </div>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="run">Next: Serverless Run Tracker</button></footer>
-  </div>
-</dialog>
-<dialog class="case" id="case-run" aria-labelledby="t-run">
-  <div class="case-in">
-    <header>
-      <div><p class="kind">Full stack</p><h2 id="t-run">Serverless Run Tracker</h2><p class="line">A React app and Node.js API on AWS Lambda and DynamoDB, all defined in code.</p></div>
-      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </header>
-      <div class="body">
-        <div class="text">
-          <p>Log runs, see weekly distance, pace, personal bests and streaks. The domain tests were written before the code, and the git history shows it.</p>
-          <ul>
-            <li>Retried requests return the original run, and a stale edit gets a 409 so it can’t overwrite newer data.</li>
-            <li>Reads and writes run in separate functions. A test fails if the read function ever gains write access.</li>
-            <li>CI goes as far as building the AWS template. The stack has not been deployed to a live account.</li>
-          </ul>
-          <p class="tech">React, TypeScript, Node.js, AWS Lambda, DynamoDB, AWS CDK, Jest</p>
-          <a class="more" href="https://github.com/Vkn5712/run-tracker-serverless" target="_blank" rel="noopener">Run Tracker on GitHub</a>
-        </div>
-        <figure class="ex shot">
-          <img src="img/run-tracker.webp" width="1020" height="1060" loading="lazy" alt="Run log app showing weekly distance bars, personal bests and a form that rejects a pace faster than 2:00 per kilometre">
-          <figcaption class="cap">Running locally, turning down an impossible pace.</figcaption>
-        </figure>
-      </div>
-    <footer><button type="button" class="btn ghost small" data-next="splitbrain">Next: Splitbrain</button></footer>
-  </div>
-</dialog>
+<footer class="wrap fine">
+  <p>© 2026 Vishnu K Nair. Written by hand in HTML, CSS, JavaScript and WebGL.</p>
+  <p>The plastic bar is a real calculation: the stress comes from a finite element model, and the colours are what polarised white light would show.</p>
+</footer>
 
-<dialog class="palette" data-palette aria-label="Command menu">
-  <input type="text" data-palette-input aria-label="Search commands" placeholder="Jump to a section, open a project, get my résumé" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list">
-  <ul id="palette-list" role="listbox" aria-label="Commands" data-palette-list></ul>
+<dialog aria-label="Command menu" class="palette" data-palette="">
+<input aria-controls="palette-list" aria-expanded="true" aria-label="Search commands" autocomplete="off" data-palette-input="" placeholder="Jump to a section, open a project, get my résumé" role="combobox" spellcheck="false" type="text"/>
+<ul aria-label="Commands" data-palette-list="" id="palette-list" role="listbox"></ul>
 </dialog>
 <div class="toast" role="status" data-toast></div>
 
-<script src="field.js" defer></script>
+<script src="specimen.js" defer></script>
 <script src="script.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
